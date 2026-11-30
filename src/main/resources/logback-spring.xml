@@ -42,6 +42,9 @@
     </appender>
     <!-- IGDD-3336: async wrapper so request threads do not block on file I/O -->
     <appender name="async-file" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>false</neverBlock>
         <appender-ref ref="file" />
     </appender>
     <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
@@ -71,6 +74,9 @@
     </if>
     <!-- IGDD-3336: async wrapper so request threads do not block on console I/O -->
     <appender name="async-console" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>false</neverBlock>
         <appender-ref ref="console" />
     </appender>
     <appender name="memory" class="gov.cdc.izgateway.logging.MemoryAppender" />
