@@ -45,6 +45,8 @@
         <queueSize>8192</queueSize>
         <discardingThreshold>0</discardingThreshold>
         <neverBlock>false</neverBlock>
+        <!-- 0 = wait indefinitely at shutdown so no queued event is lost; shutdown events are critical -->
+        <maxFlushTime>0</maxFlushTime>
         <appender-ref ref="file" />
     </appender>
     <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
@@ -77,6 +79,8 @@
         <queueSize>8192</queueSize>
         <discardingThreshold>0</discardingThreshold>
         <neverBlock>false</neverBlock>
+        <!-- 0 = wait indefinitely at shutdown so no queued event is lost; shutdown events are critical -->
+        <maxFlushTime>0</maxFlushTime>
         <appender-ref ref="console" />
     </appender>
     <appender name="memory" class="gov.cdc.izgateway.logging.MemoryAppender" />
