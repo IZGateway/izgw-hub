@@ -25,7 +25,7 @@
     },
     "projectInfo": {
         "name": "IZ",
-        "reportDate": "2026-12-03T14:17:13.277278118Z",
+        "reportDate": "2026-12-03T14:27:30.687383922Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -128,9 +128,9 @@
             "isVirtual": false,
             "fileName": "2.19.0-SNAPSHOT-1307.jar",
             "filePath": "\/github\/workspace\/target\/2.19.0-SNAPSHOT-1307.jar"
-,"md5": "d1d54de85dc4cdaa682f3970746d706b",
-            "sha1": "ca826e2a224bf476bf72e424be260984e2e7daa0",
-            "sha256": "5958db9f4d23f07e2f0d017793e15f0aed800c5b449493b09bbde6a638b44c07"            ,"evidenceCollected": {
+,"md5": "8eddbf5f34f286f52af85ff327c63178",
+            "sha1": "35c23c12ef9bffdeebe642206927ad6a38b8dfa8",
+            "sha256": "e51fe08c9c399fd575b6b2b6f0de3c23f158097a0d2c54ea83ad5063e78786fb"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
@@ -15435,9 +15435,9 @@
             "isVirtual": false,
             "fileName": "2.19.0-SNAPSHOT-1307.jar: izgw-core-3.11.0-SNAPSHOT.jar",
             "filePath": "\/github\/workspace\/target\/2.19.0-SNAPSHOT-1307.jar\/BOOT-INF\/lib\/izgw-core-3.11.0-SNAPSHOT.jar"
-,"md5": "ee294f3a929c21a87fb78e7f85af4a6c",
-            "sha1": "0f4a3dece1c2b9c9c5649f7c7e19704cd52c824a",
-            "sha256": "0e45f00882c36b244951d44b5612ea4fcf295bbcc8fa133041360053902a23f6","description": "IZ Gateway Core contains the core code for the IZ Gateway Hub and Transformation services"            ,"evidenceCollected": {
+,"md5": "b375729e3defd913cf0825d7b6bb881a",
+            "sha1": "83cf63b6ed84e8d9e4839bcf9073cfd4435da715",
+            "sha256": "20a3b0641a205548f47a4869f90a168b8de579c8e8caf875deee50df38cb7086","description": "IZ Gateway Core contains the core code for the IZ Gateway Hub and Transformation services"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
