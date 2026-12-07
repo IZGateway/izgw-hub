@@ -112,7 +112,9 @@ server:
     tomcat:
         accept-count: 200
         max-connections: 16384
-        max-threads: 400
+        # IGDD-3336: Boot 4 ignores the old max-threads key; threads.max is the real setting (default 200)
+        threads:
+            max: 1000
         # Unlimited: this leg is ALB-to-Tomcat, inside the security boundary.
         max-keep-alive-requests: -1
 
