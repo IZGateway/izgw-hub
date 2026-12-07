@@ -25,7 +25,7 @@
     },
     "projectInfo": {
         "name": "IZ",
-        "reportDate": "2026-12-07T18:47:40.523911903Z",
+        "reportDate": "2026-12-07T19:04:37.340351887Z",
         "credits": {
             "NVD": "This product uses the NVD API but is not endorsed or certified by the NVD. This report contains data retrieved from the National Vulnerability Database: https://nvd.nist.gov",
             "CISA": "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -128,9 +128,9 @@
             "isVirtual": false,
             "fileName": "2.20.0-SNAPSHOT-1318.jar",
             "filePath": "\/github\/workspace\/target\/2.20.0-SNAPSHOT-1318.jar"
-,"md5": "4af3194f54f1f65aa0d416ae77556830",
-            "sha1": "8692c8dff0918a1ca026694b556eb52178d52836",
-            "sha256": "f2a1a3aa6512a5748e1143a1b62a4ea7290d604da81e4939e189623bd37817ca"            ,"evidenceCollected": {
+,"md5": "22ba0b87b4c916f13e42b1b082415f91",
+            "sha1": "f608c413517221d6d8366285cab3fcbec1652ff8",
+            "sha256": "8a4c4ea16162ba6e45281dc83ddafc28aa9d5f4da349854aee3d2ace055d2bb8"            ,"evidenceCollected": {
                 "vendorEvidence": [
 {
                             "type": "vendor",
