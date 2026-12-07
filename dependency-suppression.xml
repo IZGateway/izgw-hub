@@ -93,4 +93,33 @@
         <cve>CVE-2026-116803</cve>
         <cve>CVE-2026-116804</cve>
     </suppress>
+    <suppress>
+        <notes><![CDATA[
+        DOMPurify 3.4.17 (bundled inside org.webjars:swagger-ui 5.36.0's swagger-ui-bundle.js /
+        swagger-ui-es-bundle.js): CVE-2026-144292 (GHSA-hrxw-jjj6-2g2j) is a SAFE_FOR_TEMPLATES
+        bypass - nested <form> elements let a split template expression reassemble when the
+        sanitized output is reparsed and compiled by a client-side template engine. Fixed
+        upstream in DOMPurify 3.5.0.
+
+        No swagger-ui release contains the fix yet. 5.36.0 is the latest version on both npm
+        and Maven Central as of this writing, and its package.json still has
+        "dompurify": "^3.4.17". The bump PR (swagger-api/swagger-ui#11171, dompurify 3.4.17 ->
+        3.5.0) is still open. izgw-bom 1.19.0 already pins swagger-ui 5.36.0, so there is
+        nothing newer to bump to.
+
+        Not exploitable in Swagger UI: the CVE requires DOMPurify.sanitize() to be called with
+        SAFE_FOR_TEMPLATES: true AND the output to be compiled by a template engine. Verified
+        against the 5.36.0 bundle: swagger-ui's only DOMPurify call is
+        sanitize(s, {ADD_ATTR:["target"], FORBID_TAGS:["style","form"], ALLOW_DATA_ATTR, FORBID_ATTR})
+        - it never sets SAFE_FOR_TEMPLATES, it forbids <form> (the trigger element), and the
+        result is rendered by React via dangerouslySetInnerHTML, not a template engine.
+
+        Revisit once swagger-ui ships a release depending on dompurify >= 3.5.0, then bump
+        swagger-ui.version in izgw-bom and remove this suppression (harmless if left in place -
+        it will simply stop matching).
+        Added: 2026-12-07
+        ]]></notes>
+        <packageUrl regex="true">^pkg:javascript/DOMPurify@.*$</packageUrl>
+        <cve>CVE-2026-144292</cve>
+    </suppress>
 </suppressions>
