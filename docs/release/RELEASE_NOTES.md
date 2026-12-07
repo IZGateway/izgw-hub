@@ -1,10 +1,8 @@
-# IZ Gateway Release 2.18.0
+# IZ Gateway Release 2.19.0
 
-Released 2026-11-03.
+Released 2026-12-07.
 
-- IGDD-3562 Adding code to suppress marker names ([#201](https://github.com/IZGateway/izgw-hub/pull/201))
-- IGDD-3582: Fix TLS certificate hot-reload for rotated keystores ([#202](https://github.com/IZGateway/izgw-hub/pull/202))
-- IGDD-3178 Adding files needed to return proper health data. ([#203](https://github.com/IZGateway/izgw-hub/pull/203))
-- IGDD-3599: reset circuit breakers on every Hub instance in every region, and log SQS traffic ([#204](https://github.com/IZGateway/izgw-hub/pull/204))
-- chore: Archive IGDD-3599 OpenSpec change ([#207](https://github.com/IZGateway/izgw-hub/pull/207))
+- Remove systemPropertyValue ([#208](https://github.com/IZGateway/izgw-hub/pull/208))
+- Support ZIP submission of Annual RI Aggregate report to NDLP ([#209](https://github.com/IZGateway/izgw-hub/pull/209))
+- IGDD-3866: Remove unused janino dependency from izgw-hub ([#211](https://github.com/IZGateway/izgw-hub/pull/211))
 
