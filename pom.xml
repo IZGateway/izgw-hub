@@ -6,7 +6,7 @@
 	<parent>
         <groupId>gov.cdc.izgw</groupId>
         <artifactId>izgw-bom</artifactId>
-        <version>1.19.0-SNAPSHOT</version>
+        <version>1.20.0-SNAPSHOT</version>
         <relativePath />
 	</parent>
 	<artifactId>izgw-hub</artifactId>
@@ -32,6 +32,36 @@
 		<project.java.package>${project.groupId}</project.java.package>
 		<!-- JaCoCo Configuration -->
 		<jacoco.version>0.8.13</jacoco.version>
+
+		<!-- Versions owned by this project (not managed by izgw-bom). Kept as properties so the
+		     Security Updates workflow (versions:update-properties) can update them. Which updates
+		     are allowed (patch and minor, never major) comes from the versions-maven-plugin
+		     configuration inherited from izgw-bom.
+		     httpclient4.version is not named httpclient.version on purpose: izgw-bom already uses
+		     httpclient.version for httpclient5, and a property here would override it. The
+		     *-report.version names avoid Spring Boot's maven-dependency-plugin.version and
+		     maven-javadoc-plugin.version, which would also change the build plugins.
+		     maven-compiler-plugin stays a literal version: izgw-bom manages it, and this pin
+		     overrides the BOM. -->
+		<tus-java-client.version>0.5.0</tus-java-client.version>
+		<tus-java-server.version>1.0.0-3.0</tus-java-server.version>
+		<jaxws-api.version>2.3.1</jaxws-api.version>
+		<commons-collections4.version>4.4</commons-collections4.version>
+		<httpclient4.version>4.5.14</httpclient4.version>
+		<commons-fileupload.version>1.6.0</commons-fileupload.version>
+		<maven-site-plugin.version>3.21.0</maven-site-plugin.version>
+		<dependency-check-maven.version>12.1.1</dependency-check-maven.version>
+		<dependency-check-maven-report.version>8.4.3</dependency-check-maven-report.version>
+		<maven-dependency-plugin-report.version>3.6.1</maven-dependency-plugin-report.version>
+		<maven-javadoc-plugin-report.version>3.12.0</maven-javadoc-plugin-report.version>
+		<maven-project-info-reports-plugin.version>3.6.1</maven-project-info-reports-plugin.version>
+		<maven-surefire-report-plugin.version>3.5.3</maven-surefire-report-plugin.version>
+		<jacoco.jar>${user.home}/.m2/repository/org/jacoco/org.jacoco.agent/${jacoco.version}/org.jacoco.agent-${jacoco.version}.jar</jacoco.jar>
+		<surefire.argLine>
+			-Xmx2048m
+			--add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+			--add-opens=java.base/java.net=ALL-UNNAMED
+		</surefire.argLine>
 	</properties>
     <dependencyManagement>
         <dependencies>
@@ -94,7 +124,7 @@
         <dependency>
             <groupId>gov.cdc.izgw</groupId>
             <artifactId>izgw-core</artifactId>
-            <version>3.10.0-SNAPSHOT</version>
+            <version>3.11.0-SNAPSHOT</version>
             <exclusions>
                 <!-- izgw-core includes both webflux-ui and webmvc-ui; hub is a Tomcat/MVC app.
                      Having webflux-ui on the classpath triggers SpringDoc WebFlux auto-config,
@@ -200,7 +230,7 @@
 		<dependency>
 			<groupId>io.tus.java.client</groupId>
 			<artifactId>tus-java-client</artifactId>
-			<version>0.5.0</version>
+			<version>${tus-java-client.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>jakarta.servlet</groupId>
@@ -209,12 +239,12 @@
 		<dependency>
 			<groupId>javax.xml.ws</groupId>
 			<artifactId>jaxws-api</artifactId>
-			<version>2.3.1</version>
+			<version>${jaxws-api.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.desair.tus</groupId>
 			<artifactId>tus-java-server</artifactId>
-			<version>1.0.0-3.0</version>
+			<version>${tus-java-server.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>net.logstash.logback</groupId>
@@ -224,7 +254,7 @@
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-collections4</artifactId>
-			<version>4.4</version>
+			<version>${commons-collections4.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.commons</groupId>
@@ -237,7 +267,7 @@
 		<dependency>
 			<groupId>org.apache.httpcomponents</groupId>
 			<artifactId>httpclient</artifactId>
-			<version>4.5.14</version>
+			<version>${httpclient4.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>commons-logging</groupId>
@@ -340,7 +370,7 @@
 		<dependency>
             <groupId>commons-fileupload</groupId>
             <artifactId>commons-fileupload</artifactId>
-            <version>1.6.0</version>
+            <version>${commons-fileupload.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.security</groupId>
@@ -401,7 +431,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-site-plugin</artifactId>
-					<version>3.21.0</version>
+					<version>${maven-site-plugin.version}</version>
 				</plugin>
 				<plugin>
 					<groupId>org.jacoco</groupId>
@@ -529,7 +559,7 @@
 				<artifactId>dependency-check-maven</artifactId>
 				<!-- 9.0 line uses NVD API and requires a key, which has flakey response 
 					right now -->
-				<version>12.1.1</version>
+				<version>${dependency-check-maven.version}</version>
 				<configuration>
 					<!--nvdApiKey>${env.NVDAPIKEY}</nvdApiKey -->
 					<formats>
@@ -597,7 +627,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
-				<version>3.6.1</version>
+				<version>${maven-dependency-plugin-report.version}</version>
 				<reportSets>
 					<reportSet>
 						<reports>
@@ -609,10 +639,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
-				<version>3.12.0</version>
-				<!-- IGDD-2974: -Xdoclint:none was removed. It hid all javadoc
-				     warnings (more than 400). They are fixed, so a new gap now
-				     shows in the build log. -->
+				<version>${maven-javadoc-plugin-report.version}</version>
 				<configuration>
 					<failOnError>false</failOnError>
 				</configuration>
@@ -620,7 +647,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-project-info-reports-plugin</artifactId>
-				<version>3.6.1</version>
+				<version>${maven-project-info-reports-plugin.version}</version>
 				<reportSets>
 					<reportSet>
 						<reports>
@@ -662,12 +689,12 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-report-plugin</artifactId>
-				<version>3.5.3</version>
+				<version>${maven-surefire-report-plugin.version}</version>
 			</plugin>
 			<plugin>
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
-				<version>8.4.3</version>
+				<version>${dependency-check-maven-report.version}</version>
 				<configuration>
 					<!--nvdApiKey>${env.NVDAPIKEY}</nvdApiKey-->
 					<formats>
@@ -696,7 +723,7 @@
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
-				<version>0.8.13</version>
+				<version>${jacoco.version}</version>
 				<reportSets>
 					<reportSet>
 						<reports>
