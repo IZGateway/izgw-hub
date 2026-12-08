@@ -264,7 +264,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		
 		public boolean updateResponse(long histogramTime, int count, boolean hasError, long latestTxTime, long firstTxTime, int maxFailures) {
 			// Accumulate errors if there aren't enough already
-<span class="pc bpc" id="L267" title="2 of 6 branches missed.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
+<span class="fc bfc" id="L267" title="All 6 branches covered.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
 <span class="fc" id="L268">				timeRange = histogramTime;</span>
 <span class="fc" id="L269">				this.count[1] += count;</span>
 <span class="fc" id="L270">				minTimes[1] = firstTxTime;</span>
@@ -294,7 +294,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		public boolean isCircuitBroken(int threshold) {
 			// If there are no successes, or the time of the last success is before the time of the last failure
 <span class="pc bpc" id="L296" title="3 of 4 branches missed.">			if (this.count[0] == 0 || this.maxTimes[0] &lt; this.minTimes[1]) {</span>
-<span class="pc bpc" id="L297" title="1 of 2 branches missed.">				return this.count[1] &gt;= threshold;</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">				return this.count[1] &gt;= threshold;</span>
 			}
 <span class="nc" id="L299">			return false;</span>
 		}
@@ -327,7 +327,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L327">		}</span>
 
 		public String getErrorSummary() {
-<span class="nc" id="L330">			return errorSummary;</span>
+<span class="fc" id="L330">			return errorSummary;</span>
 		}
 		
 		public void setErrorSummary(String value) {
@@ -405,7 +405,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L405">		Map&lt;String, EndpointStatus&gt; newCache = new HashMap&lt;&gt;();</span>
 <span class="fc bfc" id="L406" title="All 2 branches covered.">		for (ParsedResponse r: map.values()) {</span>
 <span class="fc" id="L407">			EndpointStatus s = convertToStatus(r);</span>
-<span class="pc bpc" id="L408" title="1 of 2 branches missed.">            if ( s != null) {</span>
+<span class="fc bfc" id="L408" title="All 2 branches covered.">            if ( s != null) {</span>
 <span class="fc" id="L409">            	newCache.put(s.getDestId(), s);</span>
             }
 <span class="fc" id="L411">		}</span>
@@ -426,21 +426,21 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L426">		EndpointStatus s = newEndpointStatus();</span>
 
 <span class="fc" id="L428">        IDestination d = destinationService.findByDestId(r.destinationId);</span>
-<span class="pc bpc" id="L429" title="1 of 2 branches missed.">        if (d == null) {</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">        if (d == null) {</span>
         	// This can occur when status result from elastic has a destination in
         	// it that is no longer active.
-<span class="nc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
-<span class="nc" id="L433">            return null;</span>
+<span class="fc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
+<span class="fc" id="L433">            return null;</span>
         }
 
 <span class="fc" id="L436">		s.setDestId(r.destinationId);</span>
 <span class="fc" id="L437">		s.setJurisdictionId(d.getJurisdictionId());</span>
 <span class="fc bfc" id="L438" title="All 2 branches covered.">		if (r.isAvailable()) {</span>
 <span class="fc" id="L439">			s.setStatus(IEndpointStatus.CONNECTED);</span>
-<span class="pc bpc" id="L440" title="1 of 2 branches missed.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
+<span class="fc bfc" id="L440" title="All 2 branches covered.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
 <span class="fc" id="L441">			s.setStatus(IEndpointStatus.CIRCUIT_BREAKER_THROWN);</span>
 		} else {
-<span class="nc" id="L443">			s.setStatus(r.getErrorSummary());</span>
+<span class="fc" id="L443">			s.setStatus(r.getErrorSummary());</span>
 		}
 <span class="fc" id="L445">		s.setStatusAt(new Date(r.getMaxTime()));</span>
 <span class="fc" id="L446">		s.setStatusBy(SystemUtils.getHostname());</span>

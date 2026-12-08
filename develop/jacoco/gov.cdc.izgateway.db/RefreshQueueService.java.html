@@ -316,8 +316,8 @@ public class RefreshQueueService {
 
 	private static void deleteQueues() {
 		try {
-<span class="nc" id="L319">		    SqsClient sqsClient = SqsClient.builder().build();</span>
-<span class="nc bnc" id="L320" title="All 2 branches missed.">		    for (String queueName : createdQueues) {</span>
+<span class="fc" id="L319">		    SqsClient sqsClient = SqsClient.builder().build();</span>
+<span class="pc bpc" id="L320" title="1 of 2 branches missed.">		    for (String queueName : createdQueues) {</span>
 <span class="nc" id="L321">		        deleteQueue(sqsClient, queueName);</span>
 <span class="nc" id="L322">		    }</span>
 <span class="nc" id="L323">		} catch (Exception e) {</span>
@@ -327,7 +327,7 @@ public class RefreshQueueService {
 
 	private static void deleteQueue(SqsClient sqsClient, String queueName) {
 		try {
-<span class="nc" id="L330">		    String queueUrl = sqsClient.getQueueUrl(r -&gt; r.queueName(queueName)).queueUrl();</span>
+<span class="pc" id="L330">		    String queueUrl = sqsClient.getQueueUrl(r -&gt; r.queueName(queueName)).queueUrl();</span>
 <span class="nc" id="L331">		    sqsClient.deleteQueue(DeleteQueueRequest.builder().queueUrl(queueUrl).build());</span>
 <span class="nc" id="L332">		    log.info(&quot;Deleted SQS queue '{}' on shutdown&quot;, queueName);</span>
 <span class="nc" id="L333">		} catch (Exception e) {</span>
@@ -720,13 +720,13 @@ public class RefreshQueueService {
 	private void refreshLoop(SqsClient sqsClient, String queueUrl) {
 		while (true) {
 		    try {
-<span class="fc" id="L723">		        List&lt;Message&gt; messages = sqsClient.receiveMessage(</span>
+<span class="nc" id="L723">		        List&lt;Message&gt; messages = sqsClient.receiveMessage(</span>
 <span class="fc" id="L724">		        	r -&gt; r.queueUrl(queueUrl)</span>
 <span class="fc" id="L725">		        			.messageAttributeNames(&quot;All&quot;)</span>
 <span class="fc" id="L726">		        			.maxNumberOfMessages(10)</span>
 <span class="fc" id="L727">		        			.waitTimeSeconds(10)</span>
-<span class="fc" id="L728">		        	).messages();</span>
-<span class="pc bpc" id="L729" title="1 of 2 branches missed.">		        for (Message msg : messages) {</span>
+<span class="nc" id="L728">		        	).messages();</span>
+<span class="nc bnc" id="L729" title="All 2 branches missed.">		        for (Message msg : messages) {</span>
 <span class="nc bnc" id="L730" title="All 2 branches missed.">		        	if (RefreshRequest.MESSAGE.equals(msg.body())) {</span>
 <span class="nc" id="L731">		        		RefreshRequest request = RefreshRequest.fromMessage(msg);</span>
 		        		// Put the correlation id in the MDC, the way the request valve does for
@@ -750,7 +750,7 @@ public class RefreshQueueService {
 <span class="nc" id="L750">		        }</span>
 <span class="nc" id="L751">		    } catch (Exception e) {</span>
 <span class="nc" id="L752">		        log.error(Markers2.append(e), &quot;Error processing refresh request: {}&quot;, e.getMessage());</span>
-<span class="pc" id="L753">		    }</span>
+<span class="nc" id="L753">		    }</span>
 		}
 	}
 
