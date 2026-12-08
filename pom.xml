@@ -11,7 +11,7 @@
 	</parent>
 	<artifactId>izgw-hub</artifactId>
 	<packaging>jar</packaging>
-	<version>2.19.0-IZGW-SNAPSHOT</version>
+	<version>2.20.0-IZGW-SNAPSHOT</version>
 	<!-- Derived from the version so that it cannot go stale when the release
 	     automation bumps <version>. -->
 	<name>IZ Gateway Hub ${project.version}</name>
@@ -31,7 +31,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.java.package>${project.groupId}</project.java.package>
 		<!-- JaCoCo Configuration -->
-		<jacoco.version>0.8.13</jacoco.version>
+		<jacoco.version>0.8.16</jacoco.version>
 
 		<!-- Versions owned by this project (not managed by izgw-bom). Kept as properties so the
 		     Security Updates workflow (versions:update-properties) can update them. Which updates
@@ -43,19 +43,19 @@
 		     maven-javadoc-plugin.version, which would also change the build plugins.
 		     maven-compiler-plugin stays a literal version: izgw-bom manages it, and this pin
 		     overrides the BOM. -->
-		<tus-java-client.version>0.5.0</tus-java-client.version>
-		<tus-java-server.version>1.0.0-3.0</tus-java-server.version>
+		<tus-java-client.version>0.5.1</tus-java-client.version>
+		<tus-java-server.version>1.0.0-3.3</tus-java-server.version>
 		<jaxws-api.version>2.3.1</jaxws-api.version>
-		<commons-collections4.version>4.4</commons-collections4.version>
+		<commons-collections4.version>4.6.0</commons-collections4.version>
 		<httpclient4.version>4.5.14</httpclient4.version>
 		<commons-fileupload.version>1.6.0</commons-fileupload.version>
-		<maven-site-plugin.version>3.21.0</maven-site-plugin.version>
-		<dependency-check-maven.version>12.1.1</dependency-check-maven.version>
+		<maven-site-plugin.version>3.22.0</maven-site-plugin.version>
+		<dependency-check-maven.version>12.2.2</dependency-check-maven.version>
 		<dependency-check-maven-report.version>8.4.3</dependency-check-maven-report.version>
-		<maven-dependency-plugin-report.version>3.6.1</maven-dependency-plugin-report.version>
+		<maven-dependency-plugin-report.version>3.11.0</maven-dependency-plugin-report.version>
 		<maven-javadoc-plugin-report.version>3.12.0</maven-javadoc-plugin-report.version>
-		<maven-project-info-reports-plugin.version>3.6.1</maven-project-info-reports-plugin.version>
-		<maven-surefire-report-plugin.version>3.5.3</maven-surefire-report-plugin.version>
+		<maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
+		<maven-surefire-report-plugin.version>3.6.1</maven-surefire-report-plugin.version>
 		<jacoco.jar>${user.home}/.m2/repository/org/jacoco/org.jacoco.agent/${jacoco.version}/org.jacoco.agent-${jacoco.version}.jar</jacoco.jar>
 		<surefire.argLine>
 			-Xmx2048m
