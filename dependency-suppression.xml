@@ -93,4 +93,29 @@
         <cve>CVE-2026-116803</cve>
         <cve>CVE-2026-116804</cve>
     </suppress>
+    <suppress>
+        <notes><![CDATA[
+        DOMPurify 3.4.17 (bundled inside org.webjars:swagger-ui 5.36.0's swagger-ui-bundle.js /
+        swagger-ui-es-bundle.js): CVE-2026-144292 (GHSA-hrxw-jjj6-2g2j) is a SAFE_FOR_TEMPLATES
+        bypass (nested <form> lets a template expression reassemble when sanitized output is
+        reparsed). Fixed in DOMPurify 3.5.0.
+
+        Not exploitable here: SAFE_FOR_TEMPLATES defaults to false and Swagger UI never enables
+        it. In both bundles the only occurrence of the string is DOMPurify's own option parsing
+        (St=s.SAFE_FOR_TEMPLATES||!1), and the only sanitize call passes
+        {ADD_ATTR, FORBID_TAGS:["style","form"], ALLOW_DATA_ATTR, FORBID_ATTR}, with no global
+        setConfig. Verified by scanning the 5.36.0 jar; swagger-ui source and third-party
+        plugins were not reviewed.
+
+        No swagger-ui release contains the fix yet. 5.36.0 is the latest version on npm and
+        Maven Central, and its package.json requires "dompurify": "^3.4.17". The upstream bump
+        to 3.5.0 is open as swagger-api/swagger-ui PR #11171. A version bump here cannot clear
+        this finding. Revisit once swagger-ui ships a release depending on dompurify >= 3.5.0;
+        this suppression may become unnecessary (harmless if left in place - it will simply
+        stop matching).
+        Added: 2026-12-08 (IGDD-2974)
+        ]]></notes>
+        <packageUrl regex="true">^pkg:javascript/DOMPurify@.*$</packageUrl>
+        <cve>CVE-2026-144292</cve>
+    </suppress>
 </suppressions>
