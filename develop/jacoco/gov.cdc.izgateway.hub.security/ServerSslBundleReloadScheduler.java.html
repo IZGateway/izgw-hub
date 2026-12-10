@@ -40,10 +40,10 @@ public class ServerSslBundleReloadScheduler {
 			initialDelayString = &quot;${server.ssl.bundle-reload.initial-delay:PT10S}&quot;)
 	public void scheduledReload() {
 		try {
-<span class="fc" id="L43">			reloader.reloadIfChanged();</span>
+<span class="nc" id="L43">			reloader.reloadIfChanged();</span>
 <span class="nc" id="L44">		} catch (Exception e) { // NOSONAR -- a scheduled job must never let a failure escape its thread</span>
 <span class="nc" id="L45">			log.error(&quot;Error checking for SSL bundle reload&quot;, e);</span>
-<span class="fc" id="L46">		}</span>
-<span class="fc" id="L47">	}</span>
+<span class="nc" id="L46">		}</span>
+<span class="nc" id="L47">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

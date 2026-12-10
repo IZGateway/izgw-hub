@@ -5,7 +5,7 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,ApiKeyPrincip
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,ApiKeyAuditLogger,183,4,0,0,12,1,3,1,3,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,AuthenticationEnforcementFilter,0,73,0,6,0,16,0,8,0,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,GracePeriodRevocationScheduler.CycleResult,0,12,0,0,0,1,0,1,0,1
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,ServerSslBundleReloadScheduler,5,15,0,0,2,7,0,3,0,3
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,ServerSslBundleReloadScheduler,10,10,0,0,5,4,1,2,1,2
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,JwtConfig,27,24,7,3,5,8,6,3,1,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,GracePeriodRevocationScheduler,79,223,2,12,14,43,2,11,1,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.security,ApiKeyPrincipal,0,32,0,0,0,11,0,3,0,3
@@ -31,9 +31,9 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,Performance
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,AbstractPerformanceSimulator,673,1358,61,3,182,40,63,4,30,4
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorRepeatedFailures.ErrorType,5,33,0,0,1,8,1,3,1,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorDailyFailures,0,23,0,0,0,6,0,3,0,3
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository.ParsedResponse,53,196,14,16,8,41,11,23,2,17
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository.ParsedResponse,49,200,12,18,7,42,8,26,1,18
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,HostRepository,43,216,3,11,8,48,4,9,1,5
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository,328,679,69,51,70,165,56,31,8,19
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository,317,690,66,54,67,168,53,34,8,19
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,StatusUnavailableException,0,4,0,0,0,2,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,HostDiscoveryException,0,5,0,0,0,2,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticRepository,43,220,6,28,11,56,6,17,0,5
