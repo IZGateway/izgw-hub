@@ -17,9 +17,9 @@ This is the single instruction file for AI coding agents (Claude Code and GitHub
 - **PHI and logging:** use `@Slf4j` and `Markers2.append(...)` (izgw-core) for structured JSON logs. `src/main` has no `System.out`; keep it that way. `PHIZ_MODE=prod` (the default) masks HL7 content in logs; don't add a log path around that masking. Test data must be synthetic.
 - **No MySQL/JPA:** that backend is gone. Don't add MySQL or JPA code paths.
 - **SOAP contracts:** the CDC 2011/2014 WSDLs are fixed. Don't make breaking changes to SOAP or REST APIs that partners call.
-- **OpenSpec:** use the `/opsx:*` commands and `openspec-*` skills only when asked. Before you change behavior that a capability in `openspec/specs/` covers (access-control, api-key-credential, api-key-principal-provider, grace-period-revocation, cross-instance-messaging, circuit-breaker-reset, release-automation, ADS metadata, …), read that spec and keep the code consistent with it. Spec format rules are in `openspec/config.yaml`.
-- **Code style:** Lombok, constructor injection, `I`-prefixed interfaces. New packages get a `package-info.java`. `AiCheckstyle.xml` is an Eclipse-CS config (Javadoc on public members, line length 128); Maven and CI don't run it.
-- **Git:** work on a branch off `develop` named after the Jira ticket (e.g. `IGDD-2347`). Commit only when asked. Message style follows the history: `IGDD-NNNN: summary` or a conventional commit such as `fix(ads): summary (IGDD-NNNN)`. Never push to `develop`, tag, or start a release.
+- **OpenSpec:** use the `/opsx:*` commands and `openspec-*` skills only when asked. Before you change behavior that a capability in `openspec/specs/` covers, read that spec and keep the code consistent with it.
+- **Code style:** Lombok, constructor injection, `I`-prefixed interfaces. New packages get a `package-info.java`.
+- **Git:** work on a branch off `develop` named after the Jira ticket (e.g. `IGDD-1234`). Commit only when asked. Message style follows the history: `IGDD-NNNN: summary` or a conventional commit such as `fix(ads): summary (IGDD-NNNN)`. Never push to `develop`, tag, or start a release.
 
 ## Commands
 
@@ -37,6 +37,8 @@ docker build --build-arg JAR_FILENAME=<jar in target/> --build-arg IZGW_VERSION=
 - OWASP `dependency-check-maven` is bound to `verify`, so plain `verify`/`install` run it unless `-DskipDependencyCheck=true`. It has no NVD API key configured and is very slow. CI skips it and scans the jar with the Dependency-Check GitHub Action instead.
 - Maven does not build the Docker image. The jar is `target/izgw-hub-<version>-<buildno>.jar` (`finalName` is `${image.tag}`; CI passes `-Dimage.tag=<image tag>`).
 - `.mvn/jvm.config` loads `.mvn/lombok-bootstrap.jar` as a Maven JVM agent. `mvnw` is in the repo but `.mvn/wrapper/` is not; use an installed Maven.
+- `AiCheckstyle.xml` is an Eclipse-CS config (Javadoc on public members, line length 128). Maven and CI don't run it.
+- OpenSpec capabilities include access-control, api-key-credential, api-key-principal-provider, grace-period-revocation, cross-instance-messaging, circuit-breaker-reset, release-automation and ADS metadata. Spec format rules are in `openspec/config.yaml`.
 - **Running locally** needs the same environment as the full-context tests below (`COMMON_PASS`, AWS credentials, `AMAZON_DYNAMODB_TABLE`, `JWT_ISSUER`). The JVM flags the container uses are in `docker/fatjar-run.sh`. Port 443 is HTTPS with `client-auth: need`; `server.local-port` (9081) is an extra plain-HTTP connector for local administration, e.g. `http://localhost:9081/rest/healthy`. The `local-jwt` profile (`application-local-jwt.yml`) sets `client-auth: want` and a local JWT test secret for API-key testing.
 - `docker/docker-compose.yaml`, `docker/.env.example` (MySQL) and `testing/testiz.sh` (points at `collections/` and `env/`, which don't exist) predate DynamoDB. Don't treat them as a working local setup.
 
