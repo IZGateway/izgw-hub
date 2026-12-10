@@ -77,7 +77,7 @@
 <tr class="b">
 <td>gov.cdc.izgw</td>
 <td>izgw-core</td>
-<td>3.11.0-20261209.195428-22</td>
+<td>3.11.0-20261210.152846-25</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -109,7 +109,7 @@
 <tr class="b">
 <td>software.amazon.awssdk</td>
 <td>dynamodb-enhanced</td>
-<td>2.60.2</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -117,7 +117,7 @@
 <tr class="a">
 <td>software.amazon.awssdk</td>
 <td>sqs</td>
-<td>2.60.2</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -309,7 +309,7 @@
 <tr class="a">
 <td>software.amazon.awssdk</td>
 <td>secretsmanager</td>
-<td>2.60.2</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -341,6 +341,14 @@
 <th>Type</th>
 <th>Optional</th></tr>
 <tr class="b">
+<td>software.amazon.awssdk</td>
+<td>regions</td>
+<td>2.60.3</td>
+<td>compile</td>
+<td>-</td>
+<td>jar</td>
+<td>false</td></tr>
+<tr class="a">
 <td>org.springframework</td>
 <td>spring-test</td>
 <td>7.1.0</td>
@@ -348,7 +356,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>org.mockito</td>
 <td>mockito-core</td>
 <td>5.25.0</td>
@@ -356,7 +364,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="b">
+<tr class="a">
 <td>org.junit.jupiter</td>
 <td>junit-jupiter-params</td>
 <td>6.1.3</td>
@@ -364,10 +372,18 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>org.webjars</td>
 <td>webjars-locator-lite</td>
 <td>1.1.5</td>
+<td>compile</td>
+<td>-</td>
+<td>jar</td>
+<td>false</td></tr>
+<tr class="a">
+<td>software.amazon.awssdk</td>
+<td>utils</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -381,14 +397,6 @@
 <td>jar</td>
 <td>false</td></tr>
 <tr class="a">
-<td>software.amazon.awssdk</td>
-<td>aws-core</td>
-<td>2.60.2</td>
-<td>compile</td>
-<td>-</td>
-<td>jar</td>
-<td>false</td></tr>
-<tr class="b">
 <td>org.assertj</td>
 <td>assertj-core</td>
 <td>3.27.7</td>
@@ -396,7 +404,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>org.springframework</td>
 <td>spring-beans</td>
 <td>7.1.0</td>
@@ -404,7 +412,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="b">
+<tr class="a">
 <td>org.springframework</td>
 <td>spring-core</td>
 <td>7.1.0</td>
@@ -412,7 +420,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>org.springframework</td>
 <td>spring-context</td>
 <td>7.1.0</td>
@@ -420,7 +428,7 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="b">
+<tr class="a">
 <td>org.junit.jupiter</td>
 <td>junit-jupiter-api</td>
 <td>6.1.3</td>
@@ -428,10 +436,18 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>org.slf4j</td>
 <td>slf4j-api</td>
 <td>2.0.20</td>
+<td>compile</td>
+<td>-</td>
+<td>jar</td>
+<td>false</td></tr>
+<tr class="a">
+<td>software.amazon.awssdk</td>
+<td>dynamodb</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -445,14 +461,6 @@
 <td>jar</td>
 <td>false</td></tr>
 <tr class="a">
-<td>software.amazon.awssdk</td>
-<td>regions</td>
-<td>2.60.2</td>
-<td>compile</td>
-<td>-</td>
-<td>jar</td>
-<td>false</td></tr>
-<tr class="b">
 <td>org.springframework.boot</td>
 <td>spring-boot-test</td>
 <td>4.2.0</td>
@@ -460,18 +468,10 @@
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
-<tr class="a">
+<tr class="b">
 <td>com.nimbusds</td>
 <td>nimbus-jose-jwt</td>
 <td>10.11</td>
-<td>compile</td>
-<td>-</td>
-<td>jar</td>
-<td>false</td></tr>
-<tr class="b">
-<td>software.amazon.awssdk</td>
-<td>dynamodb</td>
-<td>2.60.2</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
@@ -541,17 +541,17 @@
 <td>jar</td>
 <td>false</td></tr>
 <tr class="a">
-<td>software.amazon.awssdk</td>
-<td>utils</td>
-<td>2.60.2</td>
+<td>io.swagger.core.v3</td>
+<td>swagger-annotations</td>
+<td>3.0.0</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
 <td>false</td></tr>
 <tr class="b">
-<td>io.swagger.core.v3</td>
-<td>swagger-annotations</td>
-<td>3.0.0</td>
+<td>software.amazon.awssdk</td>
+<td>aws-core</td>
+<td>2.60.3</td>
 <td>compile</td>
 <td>-</td>
 <td>jar</td>
