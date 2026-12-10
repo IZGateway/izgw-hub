@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This is the single instruction file for AI coding agents (Claude Code and GitHub Copilot) in this repository. `.github/copilot-instructions.md` is an exact copy, kept for Copilot clients that do not read `CLAUDE.md`. Edit only this file, then run `cp CLAUDE.md .github/copilot-instructions.md`. A CI check fails the pull request if the two differ.
+This is the single instruction file for AI coding agents (Claude Code and GitHub Copilot) in this repository. `.github/copilot-instructions.md` is an exact copy, kept for Copilot clients that do not read `CLAUDE.md`. Edit only the root `CLAUDE.md` (never the copy), then run `cp CLAUDE.md .github/copilot-instructions.md`. A CI check fails the pull request if the two differ.
 
 `izgw-hub` is the IZ Gateway Hub. It routes SOAP/HL7 V2 immunization messages between senders (national provider organizations, IIS) and state/territorial Immunization Information Systems, and it accepts CDC Automated Data Submission (ADS) report uploads. It is a Java 21 Spring Boot application on embedded Tomcat, with mutual TLS on every connection, Bouncy Castle FIPS for all crypto, and DynamoDB as its datastore. It runs as a Docker container on AWS ECS.
 
