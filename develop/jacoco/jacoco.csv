@@ -19,7 +19,7 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub,SourceAttackExceptionC
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,DbController.DbControllerConfiguration,16,18,0,0,6,7,1,1,1,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,RefreshQueueService.RefreshResponse,33,87,0,0,2,14,1,5,1,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,RefreshQueueService.RefreshRequest,0,212,1,7,0,28,1,10,0,7
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,RefreshQueueService,425,1416,16,60,56,212,23,67,10,42
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,RefreshQueueService,412,1429,15,61,52,216,22,68,9,43
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.db,DbController,753,175,58,4,154,24,55,5,26,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorRegionalOutage.ErrorType,5,25,0,0,1,7,1,3,1,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorRegionalOutage,2,19,0,0,1,4,1,2,1,2
@@ -31,12 +31,12 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,Performance
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,AbstractPerformanceSimulator,673,1358,61,3,182,40,63,4,30,4
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorRepeatedFailures.ErrorType,5,33,0,0,1,8,1,3,1,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock.perf,PerformanceSimulatorDailyFailures,0,23,0,0,0,6,0,3,0,3
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository.ParsedResponse,53,196,15,15,8,41,12,22,2,17
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository.ParsedResponse,249,0,30,0,49,0,34,0,19,0
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,HostRepository,43,216,3,11,8,48,4,9,1,5
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository,328,679,69,51,70,165,56,31,8,19
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticStatusRepository,652,355,100,20,148,87,70,17,14,13
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,StatusUnavailableException,0,4,0,0,0,2,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,HostDiscoveryException,0,5,0,0,0,2,0,1,0,1
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticRepository,43,220,6,28,11,56,6,17,0,5
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticRepository,51,212,7,27,12,55,7,16,0,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.elastic,ElasticConfiguration,3,110,1,3,0,27,2,8,1,7
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,RestfulFileSender,1054,48,117,2,221,9,78,2,17,2
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,AzureBlobStorageSender.Chunk,47,0,2,0,5,0,3,0,2,0
@@ -50,8 +50,8 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,RestfulFileSender.Send
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,Metadata,175,20,45,1,36,4,31,3,8,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,ADSUtils,298,167,38,8,62,18,33,6,11,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,AzureBlob,367,0,20,0,79,0,18,0,8,0
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,MetadataFault,106,0,6,0,18,0,13,0,10,0
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,ADSController.ADSControllerConfiguration,0,19,0,0,0,7,0,1,0,1
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,MetadataFault,106,0,6,0,18,0,13,0,10,0
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,MetadataImpl,206,167,28,9,75,28,27,8,2,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,ADSController,1408,65,102,4,281,14,84,5,33,3
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads,RestfulFileSender.HttpException,10,0,0,0,4,0,1,0,1,0
@@ -101,10 +101,6 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock,MockCredentialVa
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock,MockControllerBase,39,17,7,1,10,6,7,2,3,2
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock,MockController2011,0,7,0,0,0,2,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.soap.mock,MockController2014,0,7,0,0,0,2,0,1,0,1
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController.ResetOneResponse,0,21,0,0,0,8,0,4,0,4
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController,267,150,31,7,49,29,27,8,11,5
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusCheckScheduler,331,129,36,2,61,25,29,6,10,6
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController.ResetAllResponse,0,12,0,0,0,1,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,JurisdictionRepository,5,6,0,0,1,2,1,1,1,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,SourceAttackExceptionRepository,5,6,0,0,1,2,1,1,1,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,ApiKeyCredentialRepository,93,315,9,23,24,60,11,19,5,9
@@ -119,10 +115,14 @@ IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,Messag
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,FileTypeRepository,5,6,0,0,1,2,1,1,1,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,OrganizationRecordRepository,5,6,0,0,1,2,1,1,1,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.dynamodb.repository,EndpointStatusRepository,122,0,12,0,35,0,18,0,12,0
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController.ResetOneResponse,0,21,0,0,0,8,0,4,0,4
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController,267,150,31,7,49,29,27,8,11,5
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusCheckScheduler,336,124,36,2,62,24,29,6,10,6
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.status,StatusController.ResetAllResponse,0,12,0,0,0,1,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController.AuthenticationException,16,0,0,0,6,0,3,0,3,0
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController,670,105,58,3,141,23,40,5,9,5
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController,648,127,56,5,135,29,40,5,9,5
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController.new LinkedHashMap() {...},8,6,2,0,1,1,2,1,1,1
-IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController.new Thread() {...},4,6,0,0,2,1,1,1,1,1
+IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexFileUploadController.new Thread() {...},0,10,0,0,0,3,0,2,0,2
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.ads.mockdex,DexConfiguration,0,7,0,0,0,3,0,1,0,1
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.service.accesscontrol,NewModelHelper,271,340,39,21,55,79,41,24,17,18
 IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT,gov.cdc.izgateway.hub.service.accesscontrol,AccessControlMigrator.CertLists,37,0,0,0,8,0,1,0,1,0

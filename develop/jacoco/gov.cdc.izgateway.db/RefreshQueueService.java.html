@@ -720,13 +720,13 @@ public class RefreshQueueService {
 	private void refreshLoop(SqsClient sqsClient, String queueUrl) {
 		while (true) {
 		    try {
-<span class="nc" id="L723">		        List&lt;Message&gt; messages = sqsClient.receiveMessage(</span>
+<span class="fc" id="L723">		        List&lt;Message&gt; messages = sqsClient.receiveMessage(</span>
 <span class="fc" id="L724">		        	r -&gt; r.queueUrl(queueUrl)</span>
 <span class="fc" id="L725">		        			.messageAttributeNames(&quot;All&quot;)</span>
 <span class="fc" id="L726">		        			.maxNumberOfMessages(10)</span>
 <span class="fc" id="L727">		        			.waitTimeSeconds(10)</span>
-<span class="nc" id="L728">		        	).messages();</span>
-<span class="nc bnc" id="L729" title="All 2 branches missed.">		        for (Message msg : messages) {</span>
+<span class="fc" id="L728">		        	).messages();</span>
+<span class="pc bpc" id="L729" title="1 of 2 branches missed.">		        for (Message msg : messages) {</span>
 <span class="nc bnc" id="L730" title="All 2 branches missed.">		        	if (RefreshRequest.MESSAGE.equals(msg.body())) {</span>
 <span class="nc" id="L731">		        		RefreshRequest request = RefreshRequest.fromMessage(msg);</span>
 		        		// Put the correlation id in the MDC, the way the request valve does for
@@ -750,7 +750,7 @@ public class RefreshQueueService {
 <span class="nc" id="L750">		        }</span>
 <span class="nc" id="L751">		    } catch (Exception e) {</span>
 <span class="nc" id="L752">		        log.error(Markers2.append(e), &quot;Error processing refresh request: {}&quot;, e.getMessage());</span>
-<span class="nc" id="L753">		    }</span>
+<span class="pc" id="L753">		    }</span>
 		}
 	}
 
