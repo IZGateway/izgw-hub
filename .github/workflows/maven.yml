@@ -152,13 +152,21 @@ jobs:
           echo "IMAGE_BRANCH_TAG=${VERSION_ONLY_TAG}-SNAPSHOT"
         } >> "$GITHUB_ENV"
 
+    # Dependabot pull requests (IGDD-2320): a run started by Dependabot
+    # (github.actor == 'dependabot[bot]') gets Dependabot secrets instead of
+    # Actions secrets, and a read-only GITHUB_TOKEN. It has no AWS access, so it
+    # skips this step, the three test classes that start the whole application
+    # (see "Maven Build and Site"), Publish Site, the registry logins, the image
+    # push, the dev deploy, the verify job and the auto-merge job. The build, the
+    # other unit tests, the site and Dependency Check still run.
     - name: Configure AWS credentials
+      if: github.actor != 'dependabot[bot]'
       uses: aws-actions/configure-aws-credentials@v6
       with:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: ${{vars.AWS_REGION}}
-        
+
     - name: Maven Build and Site
       env:
         COMMON_PASS: ${{ secrets.COMMON_PASS }}
@@ -177,14 +185,33 @@ jobs:
       # target/classes/build.txt again, and "Capture build metadata" reads
       # that file. Without the same value, build.txt gets a later time than
       # the jar, and the Newman check of the timestamp fails.
+      # On Dependabot runs (IGDD-2320), surefire skips the three test classes
+      # that start the whole application with @SpringBootTest. Startup opens
+      # the keystores with COMMON_PASS, and izgw-core's DynamoDbConfig checks
+      # for the AMAZON_DYNAMODB_TABLE table in AWS. Dependabot runs have neither
+      # the secret nor AWS credentials, so these classes crash the test JVM.
+      # Every other PR still runs them. AccessControlTests also starts the application, but it
+      # is @Disabled.
       run: |
         env
         BUILD_TIMESTAMP="$(date -u +%Y%m%d%H%M)"
+        TEST_EXCLUDES=()
+        if [ "$GITHUB_ACTOR" = "dependabot[bot]" ]; then
+          EXCLUDES_FILE="$RUNNER_TEMP/dependabot-test-excludes.txt"
+          printf '%s\n' \
+            '**/gov/cdc/izgateway/ApplicationTests.java' \
+            '**/gov/cdc/izgateway/configuration/SwaggerUiVersionIntegrationTests.java' \
+            '**/gov/cdc/izgateway/TlsCertHotReloadTests.java' > "$EXCLUDES_FILE"
+          TEST_EXCLUDES=("-Dsurefire.excludesFile=$EXCLUDES_FILE")
+          echo "Dependabot run: skipping the tests that need AWS:"
+          cat "$EXCLUDES_FILE"
+        fi
         mvn -B -U clean verify -Dbuildno=${{github.run_number}} \
             -Dtimestamp="${BUILD_TIMESTAMP}" \
             -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
             -DskipDependencyCheck=true \
-            -Dimage.tag=${{env.IMAGE_TAG}}
+            -Dimage.tag=${{env.IMAGE_TAG}} \
+            "${TEST_EXCLUDES[@]}"
         mvn -B site -DskipTests -Dbuildno=${{github.run_number}} \
             -Dtimestamp="${BUILD_TIMESTAMP}" \
             -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn \
@@ -242,10 +269,12 @@ jobs:
         path: ./target/site/dependency-check-report.*
 
     - name: Publish Site (Develop)
-      # Publish to /develop/ for: push to develop, PRs targeting develop, scheduled runs, manual dispatch
+      # Publish to /develop/ for: push to develop, PRs targeting develop, scheduled runs, manual dispatch.
+      # Not for Dependabot runs: their read-only token cannot push to gh-pages (IGDD-2320).
       if: |
+        github.actor != 'dependabot[bot]' && (
         github.ref == 'refs/heads/develop' ||
-        (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'develop')
+        (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'develop'))
       uses: peaceiris/actions-gh-pages@v4.1.0
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -256,9 +285,11 @@ jobs:
 
     - name: Login to Amazon ECR
       id: login-ecr
+      if: github.actor != 'dependabot[bot]'
       uses: aws-actions/amazon-ecr-login@v2
-      
+
     - name: Login to GitHub Repository
+      if: github.actor != 'dependabot[bot]'
       uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee
       with:
         registry: ghcr.io
@@ -266,9 +297,11 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Set up Docker Buildx
+      if: github.actor != 'dependabot[bot]'
       uses: docker/setup-buildx-action@d7f5e7f509e45cec5c76c4d5afdd7de93d0b3df5
-          
+
     - name: Build and push Docker Image
+      if: github.actor != 'dependabot[bot]'
       env:
         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         ECR_REPOSITORY: izgateway-dev-phiz-web-ws
@@ -332,6 +365,7 @@ jobs:
     # This is used to know how many container instances to start. Default is 1 if not set
     - name: Update ECS service to force new deployment of latest image
       id: ecs-deploy
+      if: github.actor != 'dependabot[bot]'
       uses: ./.github/actions/ecs-deploy
       with:
         cluster: izgateway-dev-izgateway-services
@@ -354,8 +388,10 @@ jobs:
       id: output_version_only_tag
       run: echo "version_only_tag=${{env.VERSION_ONLY_TAG}}" >> "$GITHUB_OUTPUT"
 
+  # Dependabot runs deploy nothing, so there is nothing to verify (IGDD-2320).
   verify:
     needs: build
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
 
@@ -430,9 +466,11 @@ jobs:
   # refuses unless only izg-dependency-bot wrote to the branch and the PR only changes
   # pom.xml with the bot's signed commit. See the README section
   # "auto-merge-security-update" in IZGateway/izg-dependency-scripts.
+  # Dependabot PRs are never the bot's PRs, and their runs get no App secrets, so this job is
+  # skipped for them instead of calling the shared workflow with empty required secrets.
   auto-merge-security-update:
     needs: [build, verify]
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: write
