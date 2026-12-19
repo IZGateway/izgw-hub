@@ -1,0 +1,27 @@
+name: Agent instructions sync
+
+# CLAUDE.md is the source of truth for AI coding agent instructions.
+# .github/copilot-instructions.md must be an exact copy for Copilot clients that don't read CLAUDE.md.
+on:
+  pull_request:
+    paths:
+      - CLAUDE.md
+      - .github/copilot-instructions.md
+      - .github/workflows/agent-instructions-sync.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: CLAUDE.md and .github/copilot-instructions.md must be identical
+        run: |
+          if ! cmp -s CLAUDE.md .github/copilot-instructions.md; then
+            echo "::error file=.github/copilot-instructions.md::Out of sync with CLAUDE.md. Edit CLAUDE.md, then run: cp CLAUDE.md .github/copilot-instructions.md"
+            diff -u CLAUDE.md .github/copilot-instructions.md || true
+            exit 1
+          fi
+          echo "CLAUDE.md and .github/copilot-instructions.md are in sync."

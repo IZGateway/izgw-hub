@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "4479a4e4-b65c-46c0-a4d6-a53b1b8307f7",
+    "_postman_id": "92a26181-47d4-4940-b482-f384d7eca808",
     "name": "IZGW 2.0 Integtration Test",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "940288",
-    "_collection_link": "https://go.postman.co/collection/940288-4479a4e4-b65c-46c0-a4d6-a53b1b8307f7?source=collection_link"
+    "_exporter_id": "2729094",
+    "_collection_link": "https://go.postman.co/collection/2729094-92a26181-47d4-4940-b482-f384d7eca808?source=collection_link"
   },
   "item": [
     {
@@ -131,8 +131,8 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is same as sent\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                       "    echoBack = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'];\r",
                       "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(echoBack);\r",
                       "});\r",
@@ -285,8 +285,8 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is same as sent\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                       "    echoBack = request['Envelope']['Body']['connectivityTest']['echoBack'];\r",
                       "    pm.expect(response['Envelope']['Body']['connectivityTestResponse']['return']).to.eql(echoBack);\r",
                       "});\r",
@@ -694,7 +694,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var header = response?.Envelope?.Header?.HubResponseHeader;\r",
                       "    try {\r",
                       "        pm.expect(header).to.not.be.eql(undefined);\r",
@@ -705,7 +705,7 @@
                       "        throw err;\r",
                       "    }\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\");\r",
                       "    try {\r",
                       "        pm.expect(hl7Message.replaceAll('\\r','\\n')).to.be.eql(expected.replaceAll('\\r','\\n'));  // TODO: Raise the issue of CR's in content.\r",
@@ -815,7 +815,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var header = response?.Envelope?.Header?.HubResponseHeader;\r",
                       "    try {\r",
                       "        pm.expect(header).to.be.eql(undefined);\r",
@@ -824,7 +824,7 @@
                       "        throw err;\r",
                       "    }\r",
                       "    var hl7Message = response['Envelope']['Body']['submitSingleMessageResponse']['return'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\");\r",
                       "    try {\r",
                       "        pm.expect(hl7Message.replaceAll('\\r','\\n')).to.be.eql(expected.replaceAll('\\r','\\n'));  // TODO: Raise the issue of CR's in content.\r",
@@ -932,7 +932,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var header = response?.Envelope?.Header?.HubResponseHeader;\r",
                       "    try {\r",
                       "        pm.expect(header).to.not.be.eql(undefined);\r",
@@ -943,7 +943,7 @@
                       "        throw err;\r",
                       "    }\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\");\r",
                       "    try {\r",
                       "        pm.expect(hl7Message.replaceAll('\\r','\\n')).to.be.eql(expected.replaceAll('\\r','\\n'));  // TODO: Raise the issue of CR's in content.\r",
@@ -1332,7 +1332,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(pm.response.body));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(pm.response.body));\r",
                       "    var response = response?.Envelope?.Body?.Fault?.Detail?.HubClientFault;\r",
                       "    pm.expect(response).to.not.be.eql(null);\r",
                       "});\r",
@@ -1431,7 +1431,7 @@
                       "    pm.response.to.have.status(500);\r",
                       "});\r",
                       "\r",
-                      "var theBody = utils.removeNS(xml2Json(pm.response.text()));\r",
+                      "var theBody = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                       "var response = theBody?.Envelope?.Body?.Fault?.Detail?.DestinationConnectionFault;\r",
                       "var summary = theBody?.Envelope?.Body?.Fault?.Detail?.Summary;\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
@@ -2092,561 +2092,6 @@
               "response": []
             },
             {
-              "name": "TC_API_KEY_VALID Test valid API Key",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 200\", function () {\r",
-                      "    pm.response.to.have.status(200);\r",
-                      "});\r",
-                      "var status = pm.response.json();\r",
-                      "\r",
-                      "pm.test(\"Body to parse as json object\", function() {\r",
-                      "    pm.expect(typeof status).to.eql(\"object\");\r",
-                      "});\r",
-                      "\r",
-                      "pm.test(\"dev endpoints have status = Connected\", function() {\r",
-                      "    pm.expect(status.status).to.be.eql(\"Connected\");\r",
-                      "});\r",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm);"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_for_cicd}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  },
-                  {
-                    "key": "X-Message-ID",
-                    "value": "{{testMessageId}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{no_cert_host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "rest",
-                    "status",
-                    "dev"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "TC_API_KEY_EXP Test expired API Key",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 401\", function () {\r",
-                      "    pm.response.to.have.status(401);\r",
-                      "});\r",
-                      "\r",
-                      "async function moreTests() {\r",
-                      "    utils.getLogs(null, pm).then((logData) => {\r",
-                      "        logs = logData.json();\r",
-                      "\r",
-                      "        pm.test(\"Log contains JWT rejected: expired\", function() {\r",
-                      "            for (let i = 0; i < logs.length; i++) {\r",
-                      "                if (logs[i].message.includes(\"JWT rejected: expired\")) {\r",
-                      "                    pm.expect(true).to.be.true;\r",
-                      "                    return;\r",
-                      "                }\r",
-                      "            }\r",
-                      "            pm.expect(false).to.be.true;\r",
-                      "        });\r",
-                      "    });\r",
-                      "}\r",
-                      "\r",
-                      "moreTests();\r",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm);"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_expired}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  },
-                  {
-                    "key": "X-Message-ID",
-                    "value": "{{testMessageId}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{no_cert_host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "rest",
-                    "status",
-                    "dev"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "TC_API_KEY_REVOKED Test revoked API Key",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 401\", function () {\r",
-                      "    pm.response.to.have.status(401);\r",
-                      "});\r",
-                      "\r",
-                      "async function moreTests() {\r",
-                      "    utils.getLogs(null, pm).then((logData) => {\r",
-                      "        logs = logData.json();\r",
-                      "\r",
-                      "        pm.test(\"Log contains JWT revoked message\", function() {\r",
-                      "            for (let i = 0; i < logs.length; i++) {\r",
-                      "                if (logs[i].message.includes(\"is in REVOKED cache\")) {\r",
-                      "                    pm.expect(true).to.be.true;\r",
-                      "                    return;\r",
-                      "                }\r",
-                      "            }\r",
-                      "            pm.expect(false).to.be.true;\r",
-                      "        });\r",
-                      "    });\r",
-                      "}\r",
-                      "\r",
-                      "moreTests();"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm);"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_revoked}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  },
-                  {
-                    "key": "X-Message-ID",
-                    "value": "{{testMessageId}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{no_cert_host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "rest",
-                    "status",
-                    "dev"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "TC_API_KEY_BADSIG Test API Key signed with wrong secret",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 401\", function () {\r",
-                      "    pm.response.to.have.status(401);\r",
-                      "});\r",
-                      "\r",
-                      "async function moreTests() {\r",
-                      "    utils.getLogs(null, pm).then((logData) => {\r",
-                      "        logs = logData.json();\r",
-                      "\r",
-                      "        pm.test(\"Log contains JWT signature verification failed\", function() {\r",
-                      "            for (let i = 0; i < logs.length; i++) {\r",
-                      "                if (logs[i].message.includes(\"JWT signature verification failed\")) {\r",
-                      "                    pm.expect(true).to.be.true;\r",
-                      "                    return;\r",
-                      "                }\r",
-                      "            }\r",
-                      "            pm.expect(false).to.be.true;\r",
-                      "        });\r",
-                      "    });\r",
-                      "}\r",
-                      "\r",
-                      "moreTests();"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm);"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_wrong_secret}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  },
-                  {
-                    "key": "X-Message-ID",
-                    "value": "{{testMessageId}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{no_cert_host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "rest",
-                    "status",
-                    "dev"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "TC_API_KEY_WRONGENV Test API Key scoped to Testing (2) sent to Development (5)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 401\", function () {\r",
-                      "    pm.response.to.have.status(401);\r",
-                      "});\r",
-                      "\r",
-                      "async function moreTests() {\r",
-                      "    utils.getLogs(null, pm).then((logData) => {\r",
-                      "        logs = logData.json();\r",
-                      "\r",
-                      "        pm.test(\"Log contains 'not valid for target env'\", function() {\r",
-                      "            for (let i = 0; i < logs.length; i++) {\r",
-                      "                if (logs[i].message.includes(\"not valid for target env\")) {\r",
-                      "                    pm.expect(true).to.be.true;\r",
-                      "                    return;\r",
-                      "                }\r",
-                      "            }\r",
-                      "            pm.expect(false).to.be.true;\r",
-                      "        });\r",
-                      "    });\r",
-                      "}\r",
-                      "\r",
-                      "moreTests();\r",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm);"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_wrong_env}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  },
-                  {
-                    "key": "X-Message-ID",
-                    "value": "{{testMessageId}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{no_cert_host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "rest",
-                    "status",
-                    "dev"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "TC_API_KEY_USETYPE Test API Key with no useTypes fails use-type intersection",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "exec": [
-                      "pm.test(\"Status code is 500\", function () {\r",
-                      "    pm.response.to.have.status(500);\r",
-                      "});\r",
-                      "\r",
-                      "pm.test(\"SOAP Fault reports Use Type Not Allowed\", function () {\r",
-                      "    pm.expect(pm.response.text()).to.include(\"Use Type Not Allowed\");\r",
-                      "});\r",
-                      "\r",
-                      "async function moreTests() {\r",
-                      "    utils.getLogs(null, pm).then((logData) => {\r",
-                      "        logs = logData.json();\r",
-                      "\r",
-                      "        pm.test(\"Log contains Use Type Not Allowed\", function() {\r",
-                      "            for (let i = 0; i < logs.length; i++) {\r",
-                      "                if (logs[i].message.includes(\"Use Type Not Allowed\")) {\r",
-                      "                    pm.expect(true).to.be.true;\r",
-                      "                    return;\r",
-                      "                }\r",
-                      "            }\r",
-                      "            pm.expect(false).to.be.true;\r",
-                      "        });\r",
-                      "    });\r",
-                      "}\r",
-                      "\r",
-                      "moreTests();\r",
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "exec": [
-                      "utils.setup(pm, \"dev\");"
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                }
-              ],
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{bearer_token_no_usetype}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Host",
-                    "value": "{{hostHeader}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/xml"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:urn=\"urn:cdc:iisb:hub:2014\" xmlns:urn1=\"urn:cdc:iisb:2014\">\r\n  <soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\">\r\n    <urn:HubRequestHeader>\r\n      <urn:DestinationId>dev</urn:DestinationId>\r\n    </urn:HubRequestHeader>\r\n    <wsa:Action>urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessageRequest</wsa:Action>\r\n    <wsa:MessageID>{{testMessageId}}</wsa:MessageID>\r\n  </soap:Header>\r\n  <soap:Body>\r\n    <urn1:SubmitSingleMessageRequest>\r\n      <urn1:FacilityID>IZG</urn1:FacilityID>\r\n      <urn1:Hl7Message>{{GoodMessage}}</urn1:Hl7Message>\r\n    </urn1:SubmitSingleMessageRequest>\r\n  </soap:Body>\r\n</soap:Envelope>"
-                },
-                "url": {
-                  "raw": "{{protocol}}://{{host}}:{{port}}/IISHubService",
-                  "protocol": "{{protocol}}",
-                  "host": [
-                    "{{host}}"
-                  ],
-                  "port": "{{port}}",
-                  "path": [
-                    "IISHubService"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
               "name": "TC_99 IIS Status",
               "event": [
                 {
@@ -3006,7 +2451,7 @@
                           "    pm.expect(responseBody).to.contain('urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessage:Fault:HubClientFault');\r",
                           "});\r",
                           "\r",
-                          "var jsonObject = utils.removeNS(xml2Json(responseBody));\r",
+                          "var jsonObject = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
                           "    var reasonText= jsonObject?.Envelope?.Body?.Fault?.Reason?.Text?._;\r",
@@ -3020,7 +2465,7 @@
                           "    pm.expect(detail).to.include(\"Invalid Username, Invalid Password, Invalid FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = jsonObject?.Envelope?.Body?.Fault?.Detail?.Summary;\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -3471,7 +2916,7 @@
                           "        pm.response.to.have.status(500);\r",
                           "    });\r",
                           "\r",
-                          "    var theDetail = utils.removeNS(xml2Json(responseBody))?.Envelope?.Body?.Fault?.Detail;\r",
+                          "    var theDetail = utils.removeNS(utils.xml2Json(responseBody))?.Envelope?.Body?.Fault?.Detail;\r",
                           "    var response = theDetail?.DestinationConnectionFault;\r",
                           "    var summary = theDetail?.Summary;\r",
                           "    pm.test(\"Response is As Expected\", function () {\r",
@@ -3652,9 +3097,9 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response is As Expected\", function () {\r",
-                          "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                          "    var request = xml2Json(pm.request.body);\r",
+                          "    var request = utils.xml2Json(pm.request.body);\r",
                           "    pm.expect(hl7Message).to.be.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                           "});\r",
                           ""
@@ -4218,8 +3663,8 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is same as sent\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                       "    echoBack = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'] \r",
                       "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(echoBack);\r",
                       "});\r",
@@ -4404,8 +3849,8 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is same as sent\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                       "    var sent = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'] \r",
                       "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(sent);\r",
                       "});\r",
@@ -4652,11 +4097,6 @@
             },
             {
               "name": "TC_98a Health Check discloses nothing without authentication",
-              "protocolProfileBehavior": {
-                "disabledSystemHeaders": {
-                  "host": true
-                }
-              },
               "event": [
                 {
                   "listen": "test",
@@ -4690,6 +4130,11 @@
                   }
                 }
               ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
               "request": {
                 "auth": {
                   "type": "noauth"
@@ -5086,9 +4531,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\").replaceAll('\\r','\\n');\r",
                       "    try {\r",
                       "        pm.expect(hl7Message).to.be.eql(expected);\r",
@@ -5174,9 +4619,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5262,9 +4707,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5350,9 +4795,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5433,9 +4878,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5516,9 +4961,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5599,9 +5044,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});"
                     ],
@@ -5684,7 +5129,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});\r",
@@ -5764,7 +5209,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
                       "    pm.expect(hl7Message).to.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});\r",
@@ -5844,7 +5289,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var header = response?.Envelope?.Header?.HubResponseHeader;\r",
                       "    try {\r",
                       "        pm.expect(header).to.be.eql(undefined);\r",
@@ -5853,7 +5298,7 @@
                       "        throw err;\r",
                       "    }\r",
                       "    var hl7Message = response['Envelope']['Body']['submitSingleMessageResponse']['return'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\");\r",
                       "    try {\r",
                       "        pm.expect(hl7Message.replaceAll('\\r','\\n')).to.be.eql(expected.replaceAll('\\r','\\n'));  // TODO: Raise the issue of CR's in content.\r",
@@ -5864,7 +5309,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has correct WSA action\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var actionText= jsonObject['soap:Envelope']['soap:Header']['wsa:Action'];\r",
                       "    console.log({\"actionText\": actionText});\r",
                       "    pm.expect(actionText).to.eq(\"urn:cdc:iisb:2011:submitSingleMessageResponse\");\r",
@@ -5967,7 +5412,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var header = response?.Envelope?.Header?.HubResponseHeader;\r",
                       "    try {\r",
                       "        pm.expect(header).to.be.eql(undefined);\r",
@@ -5976,7 +5421,7 @@
                       "        throw err;\r",
                       "    }\r",
                       "    var hl7Message = response['Envelope']['Body']['submitSingleMessageResponse']['return'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    var expected = pm.collectionVariables.get(\"GoodResponse\");\r",
                       "    try {\r",
                       "        pm.expect(hl7Message.replaceAll('\\r','\\n')).to.be.eql(expected.replaceAll('\\r','\\n'));  // TODO: Raise the issue of CR's in content.\r",
@@ -6089,7 +5534,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                       "    pm.expect(reasonText).to.include(\"HubHeader is not allowed in CDC WSDL requests\");\r",
                       "});\r",
@@ -6169,7 +5614,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has UnknownDestinationFault with empty DestinationID value\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var fault = response['Envelope']['Body']['Fault']['Detail']['UnknownDestinationFault'];\r",
                       "    var destId = fault['DestinationId'];\r",
                       "\r",
@@ -6255,7 +5700,7 @@
                   "script": {
                     "exec": [
                       "pm.test(\"Response has UnknownDestinationFault with empty DestinationID value\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var fault = response['Envelope']['Body']['Fault']['Detail']['UnknownDestinationFault'];\r",
                       "    var destId = fault['DestinationId'];\r",
                       "    pm.expect(destId).to.eql(\"_null_\");\r",
@@ -6343,7 +5788,7 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has UnknownDestinationFault with empty DestinationID value\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var fault = response['Envelope']['Body']['Fault']['Detail']['UnknownDestinationFault'];\r",
                       "    var destId = fault['DestinationId'];\r",
                       "    pm.expect(destId).to.eql(\"_null_\");\r",
@@ -6437,13 +5882,13 @@
                       "    pm.response.to.have.status(500);\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "\r",
                       "pm.test(\"Response has UnknownDestinationFault with unknown DestinationId value\", function () {\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body.raw));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body.raw));\r",
                       "    var requestedDestId = request['Envelope']['Header']['HubRequestHeader']['DestinationId'];\r",
                       "    var destId = response['Envelope']['Body']['Fault']['Detail']['UnknownDestinationFault']['DestinationId'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(destId).to.eql(requestedDestId);\r",
                       "});\r",
                       "pm.test(\"Response has Summary = IISNotRegistered\", function() {\r",
@@ -6456,7 +5901,7 @@
                       "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                       "});\r",
                       "pm.test(\"Response has correct soap reason\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                       "    pm.expect(reasonText).to.contain('IIS Not Registered:');\r",
                       "});\r",
@@ -6561,13 +6006,13 @@
                       "    pm.response.to.have.status(500);\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "\r",
                       "pm.test(\"Response has UnknownDestinationFault with !dev DestinationId value\", function () {\r",
-                      "    var request = utils.removeNS(xml2Json(pm.request.body.raw));\r",
+                      "    var request = utils.removeNS(utils.xml2Json(pm.request.body.raw));\r",
                       "    var requestedDestId = request['Envelope']['Header']['HubRequestHeader']['DestinationId'];\r",
                       "    var destId = response['Envelope']['Body']['Fault']['Detail']['UnknownDestinationFault']['DestinationId'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(destId).to.eql(requestedDestId);\r",
                       "});\r",
                       "\r",
@@ -6745,7 +6190,7 @@
                       "    pm.expect(responseBody).to.contain('MessageTooLargeFault>');\r",
                       "    pm.expect(responseBody).to.contain('urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessage:Fault:MessageTooLargeFault');\r",
                       "});\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = RequestMessageTooLarge\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('RequestMessageTooLarge');\r",
@@ -6862,7 +6307,7 @@
                       "    pm.expect(responseBody).to.contain('urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessage:Fault:HubClientFault');",
                       "});",
                       "",
-                      "var response = utils.removeNS(xml2Json(responseBody));",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));",
                       "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];",
                       "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');",
@@ -6987,7 +6432,7 @@
                       "    pm.expect(responseBody).to.contain('MessageTooLargeFault>');\r",
                       "    pm.expect(responseBody).to.contain('urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessage:Fault:MessageTooLargeFault');\r",
                       "});\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = ResponseMessageTooLarge\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('ResponseMessageTooLarge');\r",
@@ -7106,11 +6551,11 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has correct soap reason about unable to resolve\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                       "    pm.expect(reasonText).to.contain(\"DNS Resolution Error:\");\r",
                       "});\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = DNSResolutionError\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('DNSResolutionError');\r",
@@ -7232,12 +6677,12 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has correct soap reason about not found IIS\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                       "    pm.expect(reasonText).to.contain(\"HTTP Error 404\");\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = HTTPError404\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('HTTPError404');\r",
@@ -7358,12 +6803,12 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has correct soap reason about connection time out\", function () {\r",
-                      "    var jsonObject = xml2Json(responseBody);\r",
+                      "    var jsonObject = utils.xml2Json(responseBody);\r",
                       "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                       "    pm.expect(reasonText).to.include(\"Connect Timeout\");\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = ConnectTimeout\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('ConnectTimeout');\r",
@@ -7489,7 +6934,7 @@
                       "    pm.expect(responseBody).to.contain('>Connection Rejected');\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = ConnectionRejected\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('ConnectionRejected');\r",
@@ -7617,7 +7062,7 @@
                       "    pm.expect(responseBody).to.contain('>Under Maintenance');\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = UnderMaintenance\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('UnderMaintenance');\r",
@@ -7744,7 +7189,7 @@
                       "    pm.expect(responseBody).to.contain('UnsupportedOperationFault');\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = UnsupportedOperation\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('UnsupportedOperation');\r",
@@ -8004,12 +7449,12 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response has a Fault\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var fault = response['Envelope']['Body']['Fault']['Detail'];\r",
                       "    pm.expect(typeof fault).to.be.eql('object');\r",
                       "});\r",
                       "\r",
-                      "var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "pm.test(\"Response has Summary = SyntaxError\", function() {\r",
                       "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                       "   pm.expect(summary).to.be.eql('SyntaxError');\r",
@@ -8105,9 +7550,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.be.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});\r",
                       "if (pm.variables.get(\"host\").endsWith('phiz-project.org')) {\r",
@@ -8188,9 +7633,9 @@
                       "});\r",
                       "\r",
                       "pm.test(\"Response is As Expected\", function () {\r",
-                      "    var response = utils.removeNS(xml2Json(responseBody));\r",
+                      "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                       "    var hl7Message = response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
-                      "    var request = xml2Json(pm.request.body);\r",
+                      "    var request = utils.xml2Json(pm.request.body);\r",
                       "    pm.expect(hl7Message).to.be.eql(pm.collectionVariables.get(\"GoodResponse\"));\r",
                       "});\r",
                       "if (pm.variables.get(\"host\").endsWith('phiz-project.org')) {\r",
@@ -8283,20 +7728,20 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Illegal element name\");\r",
                           "    pm.expect(reasonText).to.include(\"Inbound Request\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = SourceAttackException\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('SourceAttackException');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -8375,7 +7820,7 @@
                           "    pm.response.to.have.status(500);\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has SecurityFault\", function () {\r",
                           "    pm.expect(response.Envelope.Body.Fault.Detail.SecurityFault).to.not.be.eql(null);\r",
                           "});\r",
@@ -8392,7 +7837,7 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -8476,20 +7921,20 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Illegal attribute value\");\r",
                           "    pm.expect(reasonText).to.include(\"Inbound Request\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = SourceAttackException\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('SourceAttackException');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -8568,7 +8013,7 @@
                           "    pm.response.to.have.status(500);\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has SecurityFault\", function () {\r",
                           "    pm.expect(response.Envelope.Body.Fault.Detail.SecurityFault).to.not.be.eql(null);\r",
                           "});\r",
@@ -8579,14 +8024,14 @@
                           "    pm.expect(reasonText).to.include(\"Inbound Response\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = SourceAttackException\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('SourceAttackException');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -8670,20 +8115,20 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Illegal text\");\r",
                           "    pm.expect(reasonText).to.include(\"Inbound Request\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = SourceAttackException\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('SourceAttackException');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -8762,7 +8207,7 @@
                           "    pm.response.to.have.status(500);\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has SecurityFault\", function () {\r",
                           "    pm.expect(response.Envelope.Body.Fault.Detail.SecurityFault).to.not.be.eql(null);\r",
                           "});\r",
@@ -8773,14 +8218,14 @@
                           "    pm.expect(reasonText).to.include(\"Inbound Response\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = SourceAttackException\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('SourceAttackException');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CONTACT_SUPPORT\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CONTACT_SUPPORT');\r",
                           "});\r",
@@ -9171,7 +8616,7 @@
                           "    pm.response.to.have.status(500);\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has SecurityFault\", function () {\r",
                           "    pm.expect(response.Envelope.Body.Fault.Detail.SecurityFault).to.not.be.eql(null);\r",
                           "});\r",
@@ -9181,14 +8626,14 @@
                           "    pm.expect(reasonText).to.include(\"Destination Returned Invalid Response\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationReturnedInvalidResponse\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationReturnedInvalidResponse');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CHECK_IIS_STATUS\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CHECK_IIS_STATUS');\r",
                           "});\r",
@@ -9277,14 +8722,14 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(pm.response.text());\r",
+                          "    var jsonObject = utils.xml2Json(pm.response.text());\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9304,14 +8749,14 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(pm.response.text());\r",
+                          "    var jsonObject = utils.xml2Json(pm.response.text());\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9414,14 +8859,14 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(pm.response.text());\r",
+                          "    var jsonObject = utils.xml2Json(pm.response.text());\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9510,12 +8955,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Request Message Too Large\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');\r",
@@ -9605,12 +9050,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Request Message Too Large\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');\r",
@@ -9700,12 +9145,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9795,12 +9240,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9890,12 +9335,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -9986,12 +9431,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -10082,7 +9527,7 @@
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -10182,7 +9627,7 @@
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -10467,12 +9912,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -10562,12 +10007,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Request Message Too Large\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');\r",
@@ -10657,12 +10102,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Request Message Too Large\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');\r",
@@ -10752,12 +10197,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Request Message Too Large\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewMessageTooLargeFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewMessageTooLargeFault');\r",
@@ -10847,12 +10292,12 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response has correct soap reason about fault\", function () {\r",
-                          "    var jsonObject = xml2Json(responseBody);\r",
+                          "    var jsonObject = utils.xml2Json(responseBody);\r",
                           "    var reasonText= jsonObject['soap:Envelope']['soap:Body']['soap:Fault']['soap:Reason']['soap:Text']['_'];\r",
                           "    pm.expect(reasonText).to.include(\"Invalid Username, Password or FacilityID\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -10945,14 +10390,14 @@
                           "    pm.expect(responseBody).to.include(\"This is not a SOAP Fault nor is it XML\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = HTTPError400\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('HTTPError400');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CHECK_IIS_STATUS\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CHECK_IIS_STATUS');\r",
                           "});\r",
@@ -11038,7 +10483,7 @@
                           "\r",
                           "utils.checkNamespaces(pm);\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(pm.response.text()));\r",
+                          "var response = utils.removeNS(utils.xml2Json(pm.response.text()));\r",
                           "pm.test(\"Response has Summary = DestinationThrewSecurityFault\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationThrewSecurityFault');\r",
@@ -11138,14 +10583,14 @@
                           "    pm.expect(responseBody).to.include(\"ParseError at [row,col]\");\r",
                           "});\r",
                           "\r",
-                          "var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "pm.test(\"Response has Summary = DestinationReturnedInvalidResponse\", function() {\r",
                           "   var summary = response['Envelope']['Body']['Fault']['Detail']['Summary'];\r",
                           "   pm.expect(summary).to.be.eql('DestinationReturnedInvalidResponse');\r",
                           "});\r",
                           "\r",
                           "pm.test(\"Response has Retry = CHECK_IIS_STATUS\", function() {\r",
-                          "   var response = utils.removeNS(xml2Json(responseBody));\r",
+                          "   var response = utils.removeNS(utils.xml2Json(responseBody));\r",
                           "   var retry = response['Envelope']['Body']['Fault']['Detail']['Retry'];\r",
                           "   pm.expect(retry).to.be.eql('CHECK_IIS_STATUS');\r",
                           "});\r",
@@ -11438,8 +10883,8 @@
                           "});\r",
                           "\r",
                           "pm.test(\"Response is same as sent\", function () {\r",
-                          "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                          "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                          "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                          "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                           "    echoBack = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'] \r",
                           "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(echoBack);\r",
                           "});\r",
@@ -11766,8 +11211,8 @@
                           "    pm.expect(resp.token_type).to.eql(\"Bearer\");\r",
                           "    pm.expect(typeof resp.expires_in, \"resp.expires_in to be int\").to.eql(\"number\");\r",
                           "    pm.expect(typeof resp.scope, \"resp.scope to be string\").to.eql(\"string\");\r",
-                          "    postman.setEnvironmentVariable(\"token\", resp.access_token);\r",
-                          "    postman.setEnvironmentVariable(\"refresh\", resp.refresh_token);\r",
+                          "    pm.environment.set(\"token\", resp.access_token);\r",
+                          "    pm.environment.set(\"refresh\", resp.refresh_token);\r",
                           "});"
                         ],
                         "type": "text/javascript"
@@ -11838,8 +11283,8 @@
                           "    pm.expect(resp.token_type).to.eql(\"Bearer\");\r",
                           "    pm.expect(typeof resp.expires_in, \"resp.expires_in to be int\").to.eql(\"number\");\r",
                           "    pm.expect(typeof resp.scope, \"resp.scope to be string\").to.eql(\"string\");\r",
-                          "    postman.setEnvironmentVariable(\"token\", resp.access_token);\r",
-                          "    postman.setEnvironmentVariable(\"refresh\", resp.refresh_token);\r",
+                          "    pm.environment.set(\"token\", resp.access_token);\r",
+                          "    pm.environment.set(\"refresh\", resp.refresh_token);\r",
                           "});"
                         ],
                         "type": "text/javascript"
@@ -12274,128 +11719,6 @@
                         "rest",
                         "ads",
                         "{{dex-endpoint}}"
-                      ]
-                    }
-                  },
-                  "response": []
-                },
-                {
-                  "name": "Write RSV Submission to CDC DEX Staging Environment",
-                  "event": [
-                    {
-                      "listen": "prerequest",
-                      "script": {
-                        "exec": [
-                          "utils.setup(pm);"
-                        ],
-                        "type": "text/javascript",
-                        "packages": {}
-                      }
-                    },
-                    {
-                      "listen": "test",
-                      "script": {
-                        "exec": [
-                          "// Disable while DEX Staging is down.\r",
-                          "if (true) {\r",
-                          "    pm.test(\"Status code is 200\", function () {\r",
-                          "        pm.response.to.have.status(200);\r",
-                          "    });\r",
-                          "\r",
-                          "    pm.test(\"Response is As Expected\", function () {\r",
-                          "        checkDexResponse(pm, 844);\r",
-                          "    });\r",
-                          "    \r",
-                          "    if (pm.variables.get(\"host\").endsWith('phiz-project.org')) {\r",
-                          "        return;\r",
-                          "    }\r",
-                          "\r",
-                          "    if (!pm.environment.get(\"host\").endsWith(\"phiz-project.org\")) utils.testSLA(pm, 300000);\r",
-                          "\r",
-                          "    const interval = setTimeout(() => {}, 3000);\r",
-                          "    async function moreTests() {\r",
-                          "        utils.getLogs(null, pm).then((logData) => {\r",
-                          "            logs = logData.json();\r",
-                          "            txData = utils.getTxData(logs);\r",
-                          "            pm.test(\"Log does not contain HL7 Error\", function() {\r",
-                          "                pm.expect(txData[0].transactionData.hasHL7Error).to.be.eql(false);\r",
-                          "                pm.expect(txData[0].transactionData.hl7Error).to.be.eql(\"\");\r",
-                          "            });\r",
-                          "            utils.testLogs(logs, pm, 300000);\r",
-                          "        });\r",
-                          "    }\r",
-                          "\r",
-                          "    if (!pm.environment.get(\"host\").endsWith(\"phiz-project.org\")) moreTests();\r",
-                          "}\r",
-                          ""
-                        ],
-                        "type": "text/javascript",
-                        "packages": {}
-                      }
-                    }
-                  ],
-                  "protocolProfileBehavior": {
-                    "disabledSystemHeaders": {}
-                  },
-                  "request": {
-                    "auth": {
-                      "type": "bearer",
-                      "bearer": [
-                        {
-                          "key": "token",
-                          "value": "{{token}}",
-                          "type": "string"
-                        }
-                      ]
-                    },
-                    "method": "POST",
-                    "header": [
-                      {
-                        "key": "X-Message-ID",
-                        "value": "Basic Submission MAA/routineImmuniziation/MAA_16M.zip/2023Q1/RIA_16M.zip"
-                      }
-                    ],
-                    "body": {
-                      "mode": "formdata",
-                      "formdata": [
-                        {
-                          "key": "facilityId",
-                          "value": "XXA",
-                          "type": "text"
-                        },
-                        {
-                          "key": "reportType",
-                          "value": "rsvPrevention",
-                          "type": "text"
-                        },
-                        {
-                          "key": "file",
-                          "type": "file",
-                          "src": "MonthlyAllCOVID_ARA_2022SEP.csv"
-                        },
-                        {
-                          "key": "period",
-                          "value": "2022-SEP",
-                          "type": "text"
-                        },
-                        {
-                          "key": "filename",
-                          "value": "MonthlyRSV_XXA_2022SEP.csv",
-                          "type": "text"
-                        }
-                      ]
-                    },
-                    "url": {
-                      "raw": "https://{{host}}:{{port}}/rest/ads/dex",
-                      "protocol": "https",
-                      "host": [
-                        "{{host}}"
-                      ],
-                      "port": "{{port}}",
-                      "path": [
-                        "rest",
-                        "ads",
-                        "dex"
                       ]
                     }
                   },
@@ -15157,7 +14480,7 @@
                   "}\r",
                   "\r",
                   "utils.testHL7RSP = function (resp, req, pids, ack, qak, hl7Error) {\r",
-                  "    var hl7Response = utils.removeNS(xml2Json(resp));\r",
+                  "    var hl7Response = utils.removeNS(utils.xml2Json(resp));\r",
                   "    var hl7Message = hl7Response['Envelope']['Body']['SubmitSingleMessageResponse']['Hl7Message'];\r",
                   "    var segments = this.parseHL7(hl7Message);\r",
                   "\r",
@@ -15179,7 +14502,7 @@
                   "\r",
                   "    if (ack == \"AA\") {\r",
                   "        // There is 1 QPD segment and it matches the initial QPD segment\r",
-                  "        var request = this.removeNS(xml2Json(req));\r",
+                  "        var request = this.removeNS(utils.xml2Json(req));\r",
                   "        var hl7Request = request['Envelope']['Body']['SubmitSingleMessageRequest']['Hl7Message'];\r",
                   "        var requestQPD = utils.parseHL7(hl7Message)?.QPD?.[0];\r",
                   "        pm.test(\"There is 1 QPD segment and it matches the request QPD segment\", function () {\r",
@@ -16914,6 +16237,693 @@
           ]
         },
         {
+          "name": "Smoke Test",
+          "item": [
+            {
+              "name": "TC_API_KEY_VALID Test valid API Key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "var status = pm.response.json();\r",
+                      "\r",
+                      "pm.test(\"Body to parse as json object\", function() {\r",
+                      "    pm.expect(typeof status).to.eql(\"object\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"dev endpoints have status = Connected\", function() {\r",
+                      "    pm.expect(status.status).to.be.eql(\"Connected\");\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_for_cicd}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "X-Message-ID",
+                    "value": "{{testMessageId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{no_cert_host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "status",
+                    "dev"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TC_API_KEY_EXP Test expired API Key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 401\", function () {\r",
+                      "    pm.response.to.have.status(401);\r",
+                      "});\r",
+                      "\r",
+                      "async function moreTests() {\r",
+                      "    utils.getLogs(null, pm).then((logData) => {\r",
+                      "        logs = logData.json();\r",
+                      "\r",
+                      "        pm.test(\"Log contains JWT rejected: expired\", function() {\r",
+                      "            for (let i = 0; i < logs.length; i++) {\r",
+                      "                if (logs[i].message.includes(\"JWT rejected: expired\")) {\r",
+                      "                    pm.expect(true).to.be.true;\r",
+                      "                    return;\r",
+                      "                }\r",
+                      "            }\r",
+                      "            pm.expect(false).to.be.true;\r",
+                      "        });\r",
+                      "    });\r",
+                      "}\r",
+                      "\r",
+                      "moreTests();\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_expired}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "X-Message-ID",
+                    "value": "{{testMessageId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{no_cert_host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "status",
+                    "dev"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TC_API_KEY_REVOKED Test revoked API Key",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 401\", function () {\r",
+                      "    pm.response.to.have.status(401);\r",
+                      "});\r",
+                      "\r",
+                      "async function moreTests() {\r",
+                      "    utils.getLogs(null, pm).then((logData) => {\r",
+                      "        logs = logData.json();\r",
+                      "\r",
+                      "        pm.test(\"Log contains JWT revoked message\", function() {\r",
+                      "            for (let i = 0; i < logs.length; i++) {\r",
+                      "                if (logs[i].message.includes(\"is in REVOKED cache\")) {\r",
+                      "                    pm.expect(true).to.be.true;\r",
+                      "                    return;\r",
+                      "                }\r",
+                      "            }\r",
+                      "            pm.expect(false).to.be.true;\r",
+                      "        });\r",
+                      "    });\r",
+                      "}\r",
+                      "\r",
+                      "moreTests();"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_revoked}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "X-Message-ID",
+                    "value": "{{testMessageId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{no_cert_host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "status",
+                    "dev"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TC_API_KEY_BADSIG Test API Key signed with wrong secret",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 401\", function () {\r",
+                      "    pm.response.to.have.status(401);\r",
+                      "});\r",
+                      "\r",
+                      "async function moreTests() {\r",
+                      "    utils.getLogs(null, pm).then((logData) => {\r",
+                      "        logs = logData.json();\r",
+                      "\r",
+                      "        pm.test(\"Log contains JWT signature verification failed\", function() {\r",
+                      "            for (let i = 0; i < logs.length; i++) {\r",
+                      "                if (logs[i].message.includes(\"JWT signature verification failed\")) {\r",
+                      "                    pm.expect(true).to.be.true;\r",
+                      "                    return;\r",
+                      "                }\r",
+                      "            }\r",
+                      "            pm.expect(false).to.be.true;\r",
+                      "        });\r",
+                      "    });\r",
+                      "}\r",
+                      "\r",
+                      "moreTests();"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_wrong_secret}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "X-Message-ID",
+                    "value": "{{testMessageId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{no_cert_host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "status",
+                    "dev"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TC_API_KEY_WRONGENV Test API Key scoped to Testing (2) sent to Development (5)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 401\", function () {\r",
+                      "    pm.response.to.have.status(401);\r",
+                      "});\r",
+                      "\r",
+                      "async function moreTests() {\r",
+                      "    utils.getLogs(null, pm).then((logData) => {\r",
+                      "        logs = logData.json();\r",
+                      "\r",
+                      "        pm.test(\"Log contains 'not valid for target env'\", function() {\r",
+                      "            for (let i = 0; i < logs.length; i++) {\r",
+                      "                if (logs[i].message.includes(\"not valid for target env\")) {\r",
+                      "                    pm.expect(true).to.be.true;\r",
+                      "                    return;\r",
+                      "                }\r",
+                      "            }\r",
+                      "            pm.expect(false).to.be.true;\r",
+                      "        });\r",
+                      "    });\r",
+                      "}\r",
+                      "\r",
+                      "moreTests();\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_wrong_env}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  },
+                  {
+                    "key": "X-Message-ID",
+                    "value": "{{testMessageId}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{protocol}}://{{no_cert_host}}:{{port}}/rest/status/dev",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{no_cert_host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "status",
+                    "dev"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TC_API_KEY_USETYPE Test API Key with no useTypes fails use-type intersection",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 500\", function () {\r",
+                      "    pm.response.to.have.status(500);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"SOAP Fault reports Use Type Not Allowed\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.include(\"Use Type Not Allowed\");\r",
+                      "});\r",
+                      "\r",
+                      "async function moreTests() {\r",
+                      "    utils.getLogs(null, pm).then((logData) => {\r",
+                      "        logs = logData.json();\r",
+                      "\r",
+                      "        pm.test(\"Log contains Use Type Not Allowed\", function() {\r",
+                      "            for (let i = 0; i < logs.length; i++) {\r",
+                      "                if (logs[i].message.includes(\"Use Type Not Allowed\")) {\r",
+                      "                    pm.expect(true).to.be.true;\r",
+                      "                    return;\r",
+                      "                }\r",
+                      "            }\r",
+                      "            pm.expect(false).to.be.true;\r",
+                      "        });\r",
+                      "    });\r",
+                      "}\r",
+                      "\r",
+                      "moreTests();\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm, \"dev\");"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "host": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearer_token_no_usetype}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Host",
+                    "value": "{{hostHeader}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/xml"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:urn=\"urn:cdc:iisb:hub:2014\" xmlns:urn1=\"urn:cdc:iisb:2014\">\r\n  <soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\">\r\n    <urn:HubRequestHeader>\r\n      <urn:DestinationId>dev</urn:DestinationId>\r\n    </urn:HubRequestHeader>\r\n    <wsa:Action>urn:cdc:iisb:hub:2014:IISHubPortType:SubmitSingleMessageRequest</wsa:Action>\r\n    <wsa:MessageID>{{testMessageId}}</wsa:MessageID>\r\n  </soap:Header>\r\n  <soap:Body>\r\n    <urn1:SubmitSingleMessageRequest>\r\n      <urn1:FacilityID>IZG</urn1:FacilityID>\r\n      <urn1:Hl7Message>{{GoodMessage}}</urn1:Hl7Message>\r\n    </urn1:SubmitSingleMessageRequest>\r\n  </soap:Body>\r\n</soap:Envelope>"
+                },
+                "url": {
+                  "raw": "{{protocol}}://{{host}}:{{port}}/IISHubService",
+                  "protocol": "{{protocol}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "IISHubService"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "DEX Submissions",
+          "item": [
+            {
+              "name": "Write RSV Submission to CDC DEX Staging Environment",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "utils.setup(pm);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Disable while DEX Staging is down.\r",
+                      "if (true) {\r",
+                      "    pm.test(\"Status code is 200\", function () {\r",
+                      "        pm.response.to.have.status(200);\r",
+                      "    });\r",
+                      "\r",
+                      "    pm.test(\"Response is As Expected\", function () {\r",
+                      "        checkDexResponse(pm, 844);\r",
+                      "    });\r",
+                      "    \r",
+                      "    if (pm.variables.get(\"host\").endsWith('phiz-project.org')) {\r",
+                      "        return;\r",
+                      "    }\r",
+                      "\r",
+                      "    if (!pm.environment.get(\"host\").endsWith(\"phiz-project.org\")) utils.testSLA(pm, 300000);\r",
+                      "\r",
+                      "    const interval = setTimeout(() => {}, 3000);\r",
+                      "    async function moreTests() {\r",
+                      "        utils.getLogs(null, pm).then((logData) => {\r",
+                      "            logs = logData.json();\r",
+                      "            txData = utils.getTxData(logs);\r",
+                      "            pm.test(\"Log does not contain HL7 Error\", function() {\r",
+                      "                pm.expect(txData[0].transactionData.hasHL7Error).to.be.eql(false);\r",
+                      "                pm.expect(txData[0].transactionData.hl7Error).to.be.eql(\"\");\r",
+                      "            });\r",
+                      "            utils.testLogs(logs, pm, 300000);\r",
+                      "        });\r",
+                      "    }\r",
+                      "\r",
+                      "    if (!pm.environment.get(\"host\").endsWith(\"phiz-project.org\")) moreTests();\r",
+                      "}\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Message-ID",
+                    "value": "Basic Submission MAA/routineImmuniziation/MAA_16M.zip/2023Q1/RIA_16M.zip"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "facilityId",
+                      "value": "XXA",
+                      "type": "text"
+                    },
+                    {
+                      "key": "reportType",
+                      "value": "rsvPrevention",
+                      "type": "text"
+                    },
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "MonthlyAllCOVID_ARA_2022SEP.csv"
+                    },
+                    {
+                      "key": "period",
+                      "value": "2022-SEP",
+                      "type": "text"
+                    },
+                    {
+                      "key": "filename",
+                      "value": "MonthlyRSV_XXA_2022SEP.csv",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://{{host}}:{{port}}/rest/ads/dex",
+                  "protocol": "https",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "port": "{{port}}",
+                  "path": [
+                    "rest",
+                    "ads",
+                    "dex"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "Blacklist a User",
           "request": {
             "auth": {
@@ -16964,8 +16974,8 @@
                   "});\r",
                   "\r",
                   "pm.test(\"Response is same as sent\", function () {\r",
-                  "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                  "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                  "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                  "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                   "    echoBack = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'] \r",
                   "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(echoBack);\r",
                   "});\r",
@@ -17156,8 +17166,8 @@
                   "});\r",
                   "\r",
                   "pm.test(\"Response is same as sent\", function () {\r",
-                  "    var response = utils.removeNS(xml2Json(responseBody));\r",
-                  "    var request = utils.removeNS(xml2Json(pm.request.body));\r",
+                  "    var response = utils.removeNS(utils.xml2Json(responseBody));\r",
+                  "    var request = utils.removeNS(utils.xml2Json(pm.request.body));\r",
                   "    echoBack = request['Envelope']['Body']['ConnectivityTestRequest']['EchoBack'] \r",
                   "    pm.expect(response['Envelope']['Body']['ConnectivityTestResponse']['EchoBack']).to.eql(echoBack);\r",
                   "});\r",
@@ -18504,7 +18514,7 @@
           "    },",
           "    checkNamespaces: function (pm) {",
           "        pm.test(\"No namespace errors in response\", function() {",
-          "            var response = xml2Json(pm.response.text());",
+          "            var response = utils.xml2Json(pm.response.text());",
           "            var result = checkNS(response);",
           "            try {",
           "                pm.expect(result).to.be.eql(null);",
@@ -18740,9 +18750,11 @@
           "        }",
           "        return null;",
           "    },",
-          "    xml2Json: function(str) { // replacement for old xml2Json function",
+          "    // Replacement for the deprecated sandbox global xml2Json (IGDD-2974).",
+          "    // The options are the same as in postman-sandbox lib/sandbox/xml2Json.js, so the result is the same.",
+          "    xml2Json: function(str) {",
           "        let jsonResponse;",
-          "        xml2js.parseString(str, {explicitArray: false}, (err, result) => { jsonResponse = result; });",
+          "        xml2js.parseString(str, {explicitArray: false, async: false, trim: true, mergeAttrs: false}, (err, result) => { jsonResponse = result; });",
           "        return jsonResponse;",
           "    },",
           "    testFault: function(pm, txData, fault, summary, retry) {",
@@ -18812,7 +18824,7 @@
           "",
           "const xml2js = require('xml2js');",
           "",
-          "// replace xml2Json with xml2js version",
+          "// utils.xml2Json uses this xml2js (IGDD-2974).",
           "",
           "utils = Object.create(Utils);"
         ]

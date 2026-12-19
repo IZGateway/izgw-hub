@@ -40,6 +40,15 @@
             <cleanHistoryOnStart>true</cleanHistoryOnStart>
         </rollingPolicy>
     </appender>
+    <!-- IGDD-3336: async wrapper so request threads do not block on file I/O -->
+    <appender name="async-file" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>false</neverBlock>
+        <!-- 0 = wait indefinitely at shutdown so no queued event is lost; shutdown events are critical -->
+        <maxFlushTime>0</maxFlushTime>
+        <appender-ref ref="file" />
+    </appender>
     <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
         <key>logging.console.pretty</key>
         <value>true</value>
@@ -65,6 +74,15 @@
              </appender>
          </else>
     </if>
+    <!-- IGDD-3336: async wrapper so request threads do not block on console I/O -->
+    <appender name="async-console" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>false</neverBlock>
+        <!-- 0 = wait indefinitely at shutdown so no queued event is lost; shutdown events are critical -->
+        <maxFlushTime>0</maxFlushTime>
+        <appender-ref ref="console" />
+    </appender>
     <appender name="memory" class="gov.cdc.izgateway.logging.MemoryAppender" />
 
     <!-- Logs to enable for BCFIPS debugging -->
@@ -113,7 +131,7 @@
     <if>
         <then>
             <root>
-                <appender-ref ref="file" />
+                <appender-ref ref="async-file" />
             </root>
         </then>
     </if>
@@ -124,7 +142,7 @@
     <if>
         <then>
             <root>
-                <appender-ref ref="console" />
+                <appender-ref ref="async-console" />
             </root>
         </then>
     </if>
