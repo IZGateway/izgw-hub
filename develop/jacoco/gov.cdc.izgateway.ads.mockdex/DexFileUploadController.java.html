@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DexFileUploadController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">IZ Gateway Hub 2.20.0-IZGW-SNAPSHOT</a> &gt; <a href="index.source.html" class="el_package">gov.cdc.izgateway.ads.mockdex</a> &gt; <span class="el_source">DexFileUploadController.java</span></div><h1>DexFileUploadController.java</h1><pre class="source lang-java linenums">package gov.cdc.izgateway.ads.mockdex;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DexFileUploadController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">IZ Gateway Hub 2.21.0-IZGW-SNAPSHOT</a> &gt; <a href="index.source.html" class="el_package">gov.cdc.izgateway.ads.mockdex</a> &gt; <span class="el_source">DexFileUploadController.java</span></div><h1>DexFileUploadController.java</h1><pre class="source lang-java linenums">package gov.cdc.izgateway.ads.mockdex;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -146,24 +146,24 @@ public class DexFileUploadController {
             @Override
             public void run()
             {
-<span class="fc" id="L149">                shutdown();</span>
-<span class="fc" id="L150">            }</span>
+<span class="nc" id="L149">                shutdown();</span>
+<span class="nc" id="L150">            }</span>
         });
 <span class="fc" id="L152">    }</span>
     
     private void shutdown() {
 <span class="pc bpc" id="L155" title="1 of 2 branches missed.">    	if (tusUploadDirectory != null) {</span>
-<span class="fc" id="L156">    		removeAllFiles(tusUploadDirectory);</span>
+<span class="nc" id="L156">    		removeAllFiles(tusUploadDirectory);</span>
     	}
-<span class="pc bpc" id="L158" title="1 of 2 branches missed.">    	if (appUploadDirectory != null) {</span>
-<span class="fc" id="L159">    		removeAllFiles(appUploadDirectory);</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    	if (appUploadDirectory != null) {</span>
+<span class="nc" id="L159">    		removeAllFiles(appUploadDirectory);</span>
     	}
-<span class="fc" id="L161">    }</span>
+<span class="nc" id="L161">    }</span>
     
     private void removeAllFiles(Path path) {
 <span class="fc" id="L164">    	File folder = path.toFile();</span>
 <span class="pc bpc" id="L165" title="1 of 2 branches missed.">    	if (folder.isDirectory()) {</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">    		for (File f: FileUtils.listFiles(folder, null, false)) {</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">    		for (File f: FileUtils.listFiles(folder, null, false)) {</span>
     			try {
 <span class="nc" id="L168">    				f.delete();  // NOSONAR: We don't care if delete failed</span>
 <span class="nc" id="L169">    			} catch (Exception ex) {</span>
@@ -171,7 +171,7 @@ public class DexFileUploadController {
 <span class="nc" id="L171">    			}</span>
 <span class="nc" id="L172">    		}</span>
     	}
-<span class="fc" id="L174">	}</span>
+<span class="nc" id="L174">	}</span>
 
 	/**
 	 * Handle OAuth requests for the controller.
