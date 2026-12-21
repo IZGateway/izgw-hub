@@ -264,20 +264,20 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		
 		public boolean updateResponse(long histogramTime, int count, boolean hasError, long latestTxTime, long firstTxTime, int maxFailures) {
 			// Accumulate errors if there aren't enough already
-<span class="fc bfc" id="L267" title="All 6 branches covered.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
-<span class="fc" id="L268">				timeRange = histogramTime;</span>
-<span class="fc" id="L269">				this.count[1] += count;</span>
-<span class="fc" id="L270">				minTimes[1] = firstTxTime;</span>
-<span class="fc" id="L271">				maxTimes[1] = latestTxTime;</span>
-<span class="fc" id="L272">				return true;</span>
-<span class="pc bpc" id="L273" title="3 of 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
+<span class="nc bnc" id="L267" title="All 6 branches missed.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
+<span class="nc" id="L268">				timeRange = histogramTime;</span>
+<span class="nc" id="L269">				this.count[1] += count;</span>
+<span class="nc" id="L270">				minTimes[1] = firstTxTime;</span>
+<span class="nc" id="L271">				maxTimes[1] = latestTxTime;</span>
+<span class="nc" id="L272">				return true;</span>
+<span class="nc bnc" id="L273" title="All 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
 <span class="nc" id="L274">				timeRange = histogramTime;</span>
 <span class="nc bnc" id="L275" title="All 2 branches missed.">				this.count[hasError ? 1 : 0] = count;</span>
 <span class="nc bnc" id="L276" title="All 2 branches missed.">				minTimes[hasError ? 1 : 0] = firstTxTime;</span>
 <span class="nc bnc" id="L277" title="All 2 branches missed.">				maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
 <span class="nc" id="L278">				return true;</span>
 			}
-<span class="fc" id="L280">			return false;</span>
+<span class="nc" id="L280">			return false;</span>
 		}
 		
 		/**
@@ -405,7 +405,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L405">		Map&lt;String, EndpointStatus&gt; newCache = new HashMap&lt;&gt;();</span>
 <span class="fc bfc" id="L406" title="All 2 branches covered.">		for (ParsedResponse r: map.values()) {</span>
 <span class="fc" id="L407">			EndpointStatus s = convertToStatus(r);</span>
-<span class="fc bfc" id="L408" title="All 2 branches covered.">            if ( s != null) {</span>
+<span class="pc bpc" id="L408" title="1 of 2 branches missed.">            if ( s != null) {</span>
 <span class="fc" id="L409">            	newCache.put(s.getDestId(), s);</span>
             }
 <span class="fc" id="L411">		}</span>
@@ -426,11 +426,11 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L426">		EndpointStatus s = newEndpointStatus();</span>
 
 <span class="fc" id="L428">        IDestination d = destinationService.findByDestId(r.destinationId);</span>
-<span class="fc bfc" id="L429" title="All 2 branches covered.">        if (d == null) {</span>
+<span class="pc bpc" id="L429" title="1 of 2 branches missed.">        if (d == null) {</span>
         	// This can occur when status result from elastic has a destination in
         	// it that is no longer active.
-<span class="fc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
-<span class="fc" id="L433">            return null;</span>
+<span class="nc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
+<span class="nc" id="L433">            return null;</span>
         }
 
 <span class="fc" id="L436">		s.setDestId(r.destinationId);</span>
@@ -541,14 +541,14 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="pc bpc" id="L541" title="1 of 2 branches missed.">			if (count != 0) {</span>
 				// If there's no original record, create one.
 <span class="fc" id="L543">				boolean update = true;</span>
-<span class="fc bfc" id="L544" title="All 2 branches covered.">				if (p == null) {</span>
+<span class="pc bpc" id="L544" title="1 of 2 branches missed.">				if (p == null) {</span>
 <span class="fc" id="L545">					p = new ParsedResponse(histogramTime, destId, count, hasError, latestTxTime, firstTxTime);</span>
 <span class="fc" id="L546">					map.put(destId, p);</span>
 				} else {
 					// Otherwise update the existing one.
-<span class="fc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
+<span class="nc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
 				}
-<span class="fc bfc" id="L551" title="All 2 branches covered.">				if (update) {</span>
+<span class="pc bpc" id="L551" title="1 of 2 branches missed.">				if (update) {</span>
 <span class="fc" id="L552">					parseExtraValues(statusBucket, p);</span>
 				}
 			}
