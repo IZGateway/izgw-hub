@@ -257,27 +257,27 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L257">		public ParsedResponse(long histogramTime, String destId, int count, boolean hasError, long latestTxTime, long firstTxTime) {</span>
 <span class="fc" id="L258">			timeRange = histogramTime;</span>
 <span class="fc" id="L259">			destinationId = destId;</span>
-<span class="pc bpc" id="L260" title="1 of 2 branches missed.">			this.count[hasError ? 1 : 0] = count;</span>
-<span class="pc bpc" id="L261" title="1 of 2 branches missed.">			minTimes[hasError ? 1 : 0] = firstTxTime;</span>
-<span class="pc bpc" id="L262" title="1 of 2 branches missed.">			maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
+<span class="fc bfc" id="L260" title="All 2 branches covered.">			this.count[hasError ? 1 : 0] = count;</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">			minTimes[hasError ? 1 : 0] = firstTxTime;</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">			maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
 <span class="fc" id="L263">		}</span>
 		
 		public boolean updateResponse(long histogramTime, int count, boolean hasError, long latestTxTime, long firstTxTime, int maxFailures) {
 			// Accumulate errors if there aren't enough already
-<span class="nc bnc" id="L267" title="All 6 branches missed.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
-<span class="nc" id="L268">				timeRange = histogramTime;</span>
-<span class="nc" id="L269">				this.count[1] += count;</span>
-<span class="nc" id="L270">				minTimes[1] = firstTxTime;</span>
-<span class="nc" id="L271">				maxTimes[1] = latestTxTime;</span>
-<span class="nc" id="L272">				return true;</span>
-<span class="nc bnc" id="L273" title="All 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
+<span class="fc bfc" id="L267" title="All 6 branches covered.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
+<span class="fc" id="L268">				timeRange = histogramTime;</span>
+<span class="fc" id="L269">				this.count[1] += count;</span>
+<span class="fc" id="L270">				minTimes[1] = firstTxTime;</span>
+<span class="fc" id="L271">				maxTimes[1] = latestTxTime;</span>
+<span class="fc" id="L272">				return true;</span>
+<span class="pc bpc" id="L273" title="3 of 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
 <span class="nc" id="L274">				timeRange = histogramTime;</span>
 <span class="nc bnc" id="L275" title="All 2 branches missed.">				this.count[hasError ? 1 : 0] = count;</span>
 <span class="nc bnc" id="L276" title="All 2 branches missed.">				minTimes[hasError ? 1 : 0] = firstTxTime;</span>
 <span class="nc bnc" id="L277" title="All 2 branches missed.">				maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
 <span class="nc" id="L278">				return true;</span>
 			}
-<span class="nc" id="L280">			return false;</span>
+<span class="fc" id="L280">			return false;</span>
 		}
 		
 		/**
@@ -288,13 +288,13 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		 * @return	true if the destination appears to be available, false otherwise.
 		 */
 		public boolean isAvailable() {
-<span class="pc bpc" id="L291" title="1 of 2 branches missed.">			return maxTimes[0] &gt; maxTimes[1];</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">			return maxTimes[0] &gt; maxTimes[1];</span>
 		}
 		
 		public boolean isCircuitBroken(int threshold) {
 			// If there are no successes, or the time of the last success is before the time of the last failure
-<span class="nc bnc" id="L296" title="All 4 branches missed.">			if (this.count[0] == 0 || this.maxTimes[0] &lt; this.minTimes[1]) {</span>
-<span class="nc bnc" id="L297" title="All 2 branches missed.">				return this.count[1] &gt;= threshold;</span>
+<span class="pc bpc" id="L296" title="3 of 4 branches missed.">			if (this.count[0] == 0 || this.maxTimes[0] &lt; this.minTimes[1]) {</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">				return this.count[1] &gt;= threshold;</span>
 			}
 <span class="nc" id="L299">			return false;</span>
 		}
@@ -327,20 +327,20 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L327">		}</span>
 
 		public String getErrorSummary() {
-<span class="nc" id="L330">			return errorSummary;</span>
+<span class="fc" id="L330">			return errorSummary;</span>
 		}
 		
 		public void setErrorSummary(String value) {
-<span class="nc" id="L334">			errorSummary = value;</span>
-<span class="nc" id="L335">		}</span>
+<span class="fc" id="L334">			errorSummary = value;</span>
+<span class="fc" id="L335">		}</span>
 
 		public String getErrorDetail() {
 <span class="fc" id="L338">			return errorDetail;</span>
 		}
 
 		public void setErrorDetail(String value) {
-<span class="nc" id="L342">			errorDetail = value;</span>
-<span class="nc" id="L343">		}</span>
+<span class="fc" id="L342">			errorDetail = value;</span>
+<span class="fc" id="L343">		}</span>
 
 		public String getDestVersion() {
 <span class="fc" id="L346">			return destVersion;</span>
@@ -405,7 +405,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L405">		Map&lt;String, EndpointStatus&gt; newCache = new HashMap&lt;&gt;();</span>
 <span class="fc bfc" id="L406" title="All 2 branches covered.">		for (ParsedResponse r: map.values()) {</span>
 <span class="fc" id="L407">			EndpointStatus s = convertToStatus(r);</span>
-<span class="pc bpc" id="L408" title="1 of 2 branches missed.">            if ( s != null) {</span>
+<span class="fc bfc" id="L408" title="All 2 branches covered.">            if ( s != null) {</span>
 <span class="fc" id="L409">            	newCache.put(s.getDestId(), s);</span>
             }
 <span class="fc" id="L411">		}</span>
@@ -426,21 +426,21 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L426">		EndpointStatus s = newEndpointStatus();</span>
 
 <span class="fc" id="L428">        IDestination d = destinationService.findByDestId(r.destinationId);</span>
-<span class="pc bpc" id="L429" title="1 of 2 branches missed.">        if (d == null) {</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">        if (d == null) {</span>
         	// This can occur when status result from elastic has a destination in
         	// it that is no longer active.
-<span class="nc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
-<span class="nc" id="L433">            return null;</span>
+<span class="fc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
+<span class="fc" id="L433">            return null;</span>
         }
 
 <span class="fc" id="L436">		s.setDestId(r.destinationId);</span>
 <span class="fc" id="L437">		s.setJurisdictionId(d.getJurisdictionId());</span>
-<span class="pc bpc" id="L438" title="1 of 2 branches missed.">		if (r.isAvailable()) {</span>
+<span class="fc bfc" id="L438" title="All 2 branches covered.">		if (r.isAvailable()) {</span>
 <span class="fc" id="L439">			s.setStatus(IEndpointStatus.CONNECTED);</span>
-<span class="nc bnc" id="L440" title="All 2 branches missed.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
-<span class="nc" id="L441">			s.setStatus(IEndpointStatus.CIRCUIT_BREAKER_THROWN);</span>
+<span class="fc bfc" id="L440" title="All 2 branches covered.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
+<span class="fc" id="L441">			s.setStatus(IEndpointStatus.CIRCUIT_BREAKER_THROWN);</span>
 		} else {
-<span class="nc" id="L443">			s.setStatus(r.getErrorSummary());</span>
+<span class="fc" id="L443">			s.setStatus(r.getErrorSummary());</span>
 		}
 <span class="fc" id="L445">		s.setStatusAt(new Date(r.getMaxTime()));</span>
 <span class="fc" id="L446">		s.setStatusBy(SystemUtils.getHostname());</span>
@@ -541,14 +541,14 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="pc bpc" id="L541" title="1 of 2 branches missed.">			if (count != 0) {</span>
 				// If there's no original record, create one.
 <span class="fc" id="L543">				boolean update = true;</span>
-<span class="pc bpc" id="L544" title="1 of 2 branches missed.">				if (p == null) {</span>
+<span class="fc bfc" id="L544" title="All 2 branches covered.">				if (p == null) {</span>
 <span class="fc" id="L545">					p = new ParsedResponse(histogramTime, destId, count, hasError, latestTxTime, firstTxTime);</span>
 <span class="fc" id="L546">					map.put(destId, p);</span>
 				} else {
 					// Otherwise update the existing one.
-<span class="nc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
+<span class="fc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
 				}
-<span class="pc bpc" id="L551" title="1 of 2 branches missed.">				if (update) {</span>
+<span class="fc bfc" id="L551" title="All 2 branches covered.">				if (update) {</span>
 <span class="fc" id="L552">					parseExtraValues(statusBucket, p);</span>
 				}
 			}
@@ -575,12 +575,12 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L575">			p.setFaultName(value);</span>
 		}
 <span class="fc" id="L577">		value = getTopValue(&quot;errorDetail&quot;, statusBucket);</span>
-<span class="pc bpc" id="L578" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="nc" id="L579">			p.setErrorDetail(value);</span>
+<span class="fc bfc" id="L578" title="All 2 branches covered.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="fc" id="L579">			p.setErrorDetail(value);</span>
 		}
 <span class="fc" id="L581">		value = getTopValue(&quot;errorSummary&quot;, statusBucket);</span>
-<span class="pc bpc" id="L582" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="nc" id="L583">			p.setErrorSummary(value);</span>
+<span class="fc bfc" id="L582" title="All 2 branches covered.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="fc" id="L583">			p.setErrorSummary(value);</span>
 		}
 <span class="fc" id="L585">		value = getTopValue(&quot;destVersion&quot;, statusBucket);</span>
 <span class="pc bpc" id="L586" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
