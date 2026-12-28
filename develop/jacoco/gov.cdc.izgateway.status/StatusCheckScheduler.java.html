@@ -106,7 +106,7 @@ public class StatusCheckScheduler {
         // next = next five minute interval that is no less than 3 minutes into the future, but no more than 8 minutes.
 <span class="fc" id="L107">        long nextSyncTime = resyncTime - (System.currentTimeMillis() % resyncTime);</span>
 <span class="pc bpc" id="L108" title="1 of 2 branches missed.">        if (nextSyncTime &lt; STARTUP_ALLOWANCE.toMillis()) {</span>
-<span class="nc" id="L109">            nextSyncTime += RESYNC_DURATION.toMillis();</span>
+<span class="fc" id="L109">            nextSyncTime += RESYNC_DURATION.toMillis();</span>
         }
 <span class="fc" id="L111">        return nextSyncTime;</span>
     }
