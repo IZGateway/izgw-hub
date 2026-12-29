@@ -243,9 +243,9 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 	static class ParsedResponse {
 		String destinationId;
 		long timeRange;
-<span class="fc" id="L246">		int[] count = { 0, 0 };</span>
-<span class="fc" id="L247">		long[] minTimes = { 0, 0 };</span>
-<span class="fc" id="L248">		long[] maxTimes = { 0, 0 };</span>
+<span class="nc" id="L246">		int[] count = { 0, 0 };</span>
+<span class="nc" id="L247">		long[] minTimes = { 0, 0 };</span>
+<span class="nc" id="L248">		long[] maxTimes = { 0, 0 };</span>
 
 		private String url;
 		private String faultCode;
@@ -254,30 +254,30 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		private String errorDetail;
 		private String destVersion;
 		private String tag;
-<span class="fc" id="L257">		public ParsedResponse(long histogramTime, String destId, int count, boolean hasError, long latestTxTime, long firstTxTime) {</span>
-<span class="fc" id="L258">			timeRange = histogramTime;</span>
-<span class="fc" id="L259">			destinationId = destId;</span>
-<span class="fc bfc" id="L260" title="All 2 branches covered.">			this.count[hasError ? 1 : 0] = count;</span>
-<span class="fc bfc" id="L261" title="All 2 branches covered.">			minTimes[hasError ? 1 : 0] = firstTxTime;</span>
-<span class="fc bfc" id="L262" title="All 2 branches covered.">			maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
-<span class="fc" id="L263">		}</span>
+<span class="nc" id="L257">		public ParsedResponse(long histogramTime, String destId, int count, boolean hasError, long latestTxTime, long firstTxTime) {</span>
+<span class="nc" id="L258">			timeRange = histogramTime;</span>
+<span class="nc" id="L259">			destinationId = destId;</span>
+<span class="nc bnc" id="L260" title="All 2 branches missed.">			this.count[hasError ? 1 : 0] = count;</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">			minTimes[hasError ? 1 : 0] = firstTxTime;</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">			maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
+<span class="nc" id="L263">		}</span>
 		
 		public boolean updateResponse(long histogramTime, int count, boolean hasError, long latestTxTime, long firstTxTime, int maxFailures) {
 			// Accumulate errors if there aren't enough already
-<span class="fc bfc" id="L267" title="All 6 branches covered.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
-<span class="fc" id="L268">				timeRange = histogramTime;</span>
-<span class="fc" id="L269">				this.count[1] += count;</span>
-<span class="fc" id="L270">				minTimes[1] = firstTxTime;</span>
-<span class="fc" id="L271">				maxTimes[1] = latestTxTime;</span>
-<span class="fc" id="L272">				return true;</span>
-<span class="pc bpc" id="L273" title="3 of 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
+<span class="nc bnc" id="L267" title="All 6 branches missed.">			if (histogramTime &lt; timeRange &amp;&amp; hasError &amp;&amp; this.count[1] &lt; maxFailures) {</span>
+<span class="nc" id="L268">				timeRange = histogramTime;</span>
+<span class="nc" id="L269">				this.count[1] += count;</span>
+<span class="nc" id="L270">				minTimes[1] = firstTxTime;</span>
+<span class="nc" id="L271">				maxTimes[1] = latestTxTime;</span>
+<span class="nc" id="L272">				return true;</span>
+<span class="nc bnc" id="L273" title="All 4 branches missed.">			} else if (histogramTime &gt; timeRange &amp;&amp; count &gt; 0) {</span>
 <span class="nc" id="L274">				timeRange = histogramTime;</span>
 <span class="nc bnc" id="L275" title="All 2 branches missed.">				this.count[hasError ? 1 : 0] = count;</span>
 <span class="nc bnc" id="L276" title="All 2 branches missed.">				minTimes[hasError ? 1 : 0] = firstTxTime;</span>
 <span class="nc bnc" id="L277" title="All 2 branches missed.">				maxTimes[hasError ? 1 : 0] = latestTxTime;</span>
 <span class="nc" id="L278">				return true;</span>
 			}
-<span class="fc" id="L280">			return false;</span>
+<span class="nc" id="L280">			return false;</span>
 		}
 		
 		/**
@@ -288,75 +288,75 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 		 * @return	true if the destination appears to be available, false otherwise.
 		 */
 		public boolean isAvailable() {
-<span class="fc bfc" id="L291" title="All 2 branches covered.">			return maxTimes[0] &gt; maxTimes[1];</span>
+<span class="nc bnc" id="L291" title="All 2 branches missed.">			return maxTimes[0] &gt; maxTimes[1];</span>
 		}
 		
 		public boolean isCircuitBroken(int threshold) {
 			// If there are no successes, or the time of the last success is before the time of the last failure
-<span class="pc bpc" id="L296" title="3 of 4 branches missed.">			if (this.count[0] == 0 || this.maxTimes[0] &lt; this.minTimes[1]) {</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">				return this.count[1] &gt;= threshold;</span>
+<span class="nc bnc" id="L296" title="All 4 branches missed.">			if (this.count[0] == 0 || this.maxTimes[0] &lt; this.minTimes[1]) {</span>
+<span class="nc bnc" id="L297" title="All 2 branches missed.">				return this.count[1] &gt;= threshold;</span>
 			}
 <span class="nc" id="L299">			return false;</span>
 		}
 
 		public long getMaxTime() {
-<span class="fc" id="L303">			return Math.max(maxTimes[0], maxTimes[1]);</span>
+<span class="nc" id="L303">			return Math.max(maxTimes[0], maxTimes[1]);</span>
 		}
 
 		public void setFaultCode(String value) {
-<span class="fc" id="L307">			faultCode = value;</span>
-<span class="fc" id="L308">		}</span>
+<span class="nc" id="L307">			faultCode = value;</span>
+<span class="nc" id="L308">		}</span>
 		public String getFaultCode() {
-<span class="fc" id="L310">			return faultCode;</span>
+<span class="nc" id="L310">			return faultCode;</span>
 		}
 
 		public String getFaultName() {
-<span class="fc" id="L314">			return faultName;</span>
+<span class="nc" id="L314">			return faultName;</span>
 		}
 
 		public void setFaultName(String value) {
-<span class="fc" id="L318">			faultName = value;</span>
-<span class="fc" id="L319">		}</span>
+<span class="nc" id="L318">			faultName = value;</span>
+<span class="nc" id="L319">		}</span>
 
 		public String getUrl() {
-<span class="fc" id="L322">			return url;</span>
+<span class="nc" id="L322">			return url;</span>
 		}
 
 		public void setUrl(String value) {
-<span class="fc" id="L326">			url = value;</span>
-<span class="fc" id="L327">		}</span>
+<span class="nc" id="L326">			url = value;</span>
+<span class="nc" id="L327">		}</span>
 
 		public String getErrorSummary() {
-<span class="fc" id="L330">			return errorSummary;</span>
+<span class="nc" id="L330">			return errorSummary;</span>
 		}
 		
 		public void setErrorSummary(String value) {
-<span class="fc" id="L334">			errorSummary = value;</span>
-<span class="fc" id="L335">		}</span>
+<span class="nc" id="L334">			errorSummary = value;</span>
+<span class="nc" id="L335">		}</span>
 
 		public String getErrorDetail() {
-<span class="fc" id="L338">			return errorDetail;</span>
+<span class="nc" id="L338">			return errorDetail;</span>
 		}
 
 		public void setErrorDetail(String value) {
-<span class="fc" id="L342">			errorDetail = value;</span>
-<span class="fc" id="L343">		}</span>
+<span class="nc" id="L342">			errorDetail = value;</span>
+<span class="nc" id="L343">		}</span>
 
 		public String getDestVersion() {
-<span class="fc" id="L346">			return destVersion;</span>
+<span class="nc" id="L346">			return destVersion;</span>
 		}
 		
 		public void setDestVersion(String value) {
-<span class="fc" id="L350">			destVersion = value;</span>
-<span class="fc" id="L351">		}</span>
+<span class="nc" id="L350">			destVersion = value;</span>
+<span class="nc" id="L351">		}</span>
 		
 		public String getTag() {
 <span class="nc" id="L354">			return tag;</span>
 		}
 		
 		public void setTag(String value) {
-<span class="fc" id="L358">			tag = value;</span>
-<span class="fc" id="L359">		}</span>
+<span class="nc" id="L358">			tag = value;</span>
+<span class="nc" id="L359">		}</span>
 
 	}
 	
@@ -403,12 +403,12 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 <span class="fc" id="L403">			throw new StatusUnavailableException(&quot;Could not parse the status response: &quot; + e.getMessage());</span>
 <span class="fc" id="L404">		}</span>
 <span class="fc" id="L405">		Map&lt;String, EndpointStatus&gt; newCache = new HashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L406" title="All 2 branches covered.">		for (ParsedResponse r: map.values()) {</span>
-<span class="fc" id="L407">			EndpointStatus s = convertToStatus(r);</span>
-<span class="fc bfc" id="L408" title="All 2 branches covered.">            if ( s != null) {</span>
-<span class="fc" id="L409">            	newCache.put(s.getDestId(), s);</span>
+<span class="pc bpc" id="L406" title="1 of 2 branches missed.">		for (ParsedResponse r: map.values()) {</span>
+<span class="nc" id="L407">			EndpointStatus s = convertToStatus(r);</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">            if ( s != null) {</span>
+<span class="nc" id="L409">            	newCache.put(s.getDestId(), s);</span>
             }
-<span class="fc" id="L411">		}</span>
+<span class="nc" id="L411">		}</span>
 <span class="fc" id="L412">		return newCache;</span>
 	}
 
@@ -423,32 +423,32 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 	}
 
 	private EndpointStatus convertToStatus(ParsedResponse r) {
-<span class="fc" id="L426">		EndpointStatus s = newEndpointStatus();</span>
+<span class="nc" id="L426">		EndpointStatus s = newEndpointStatus();</span>
 
-<span class="fc" id="L428">        IDestination d = destinationService.findByDestId(r.destinationId);</span>
-<span class="fc bfc" id="L429" title="All 2 branches covered.">        if (d == null) {</span>
+<span class="nc" id="L428">        IDestination d = destinationService.findByDestId(r.destinationId);</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">        if (d == null) {</span>
         	// This can occur when status result from elastic has a destination in
         	// it that is no longer active.
-<span class="fc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
-<span class="fc" id="L433">            return null;</span>
+<span class="nc" id="L432">            log.warn(&quot;Destination not found for {}.&quot;, r.destinationId);</span>
+<span class="nc" id="L433">            return null;</span>
         }
 
-<span class="fc" id="L436">		s.setDestId(r.destinationId);</span>
-<span class="fc" id="L437">		s.setJurisdictionId(d.getJurisdictionId());</span>
-<span class="fc bfc" id="L438" title="All 2 branches covered.">		if (r.isAvailable()) {</span>
-<span class="fc" id="L439">			s.setStatus(IEndpointStatus.CONNECTED);</span>
-<span class="fc bfc" id="L440" title="All 2 branches covered.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
-<span class="fc" id="L441">			s.setStatus(IEndpointStatus.CIRCUIT_BREAKER_THROWN);</span>
+<span class="nc" id="L436">		s.setDestId(r.destinationId);</span>
+<span class="nc" id="L437">		s.setJurisdictionId(d.getJurisdictionId());</span>
+<span class="nc bnc" id="L438" title="All 2 branches missed.">		if (r.isAvailable()) {</span>
+<span class="nc" id="L439">			s.setStatus(IEndpointStatus.CONNECTED);</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">		} else if (r.isCircuitBroken(maxFailuresBeforeCircuitBreaker)) {</span>
+<span class="nc" id="L441">			s.setStatus(IEndpointStatus.CIRCUIT_BREAKER_THROWN);</span>
 		} else {
-<span class="fc" id="L443">			s.setStatus(r.getErrorSummary());</span>
+<span class="nc" id="L443">			s.setStatus(r.getErrorSummary());</span>
 		}
-<span class="fc" id="L445">		s.setStatusAt(new Date(r.getMaxTime()));</span>
-<span class="fc" id="L446">		s.setStatusBy(SystemUtils.getHostname());</span>
-<span class="fc" id="L447">		s.setDestUri(r.getUrl());</span>
-<span class="fc" id="L448">		s.setDestVersion(r.getDestVersion());</span>
-<span class="fc" id="L449">		s.setDetail(r.getErrorDetail());</span>
-<span class="fc" id="L450">		s.setDiagnostics(getDiagnostics(r.getFaultCode(), r.getFaultName()));</span>
-<span class="fc" id="L451">		return s;</span>
+<span class="nc" id="L445">		s.setStatusAt(new Date(r.getMaxTime()));</span>
+<span class="nc" id="L446">		s.setStatusBy(SystemUtils.getHostname());</span>
+<span class="nc" id="L447">		s.setDestUri(r.getUrl());</span>
+<span class="nc" id="L448">		s.setDestVersion(r.getDestVersion());</span>
+<span class="nc" id="L449">		s.setDetail(r.getErrorDetail());</span>
+<span class="nc" id="L450">		s.setDiagnostics(getDiagnostics(r.getFaultCode(), r.getFaultName()));</span>
+<span class="nc" id="L451">		return s;</span>
 	}
 	
     /**
@@ -458,8 +458,8 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
      * @return The diagnostic for the fault
      */
     public String getDiagnostics(String faultName, String faultCode) {
-<span class="fc" id="L461">        FaultSupport s = MessageSupport.getTemplate(faultCode, faultName);</span>
-<span class="pc bpc" id="L462" title="1 of 2 branches missed.">        return s == null ? null : s.getDiagnostics();</span>
+<span class="nc" id="L461">        FaultSupport s = MessageSupport.getTemplate(faultCode, faultName);</span>
+<span class="nc bnc" id="L462" title="All 2 branches missed.">        return s == null ? null : s.getDiagnostics();</span>
     }
 
 	private void parseHistogram(Map&lt;String, ParsedResponse&gt; map, JsonNode node) {
@@ -483,77 +483,77 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 
 	private int parseDestination(Map&lt;String, ParsedResponse&gt; map, int errors, JsonNode node, long histogramTime,
 			JsonNode dests) {
-<span class="fc bfc" id="L486" title="All 2 branches covered.">		for (JsonNode destBucket: dests) {</span>
-<span class="fc" id="L487">			String destId = destBucket.get(&quot;key&quot;).asText();</span>
-<span class="pc bpc" id="L488" title="1 of 2 branches missed.">			if (!StringUtils.isEmpty(destId)) {</span>
-<span class="fc" id="L489">				JsonNode statii = getNode(&quot;hasProcessError.buckets&quot;, destBucket);</span>
-<span class="pc bpc" id="L490" title="1 of 2 branches missed.">				if (node.getNodeType() != JsonNodeType.ARRAY) {</span>
+<span class="pc bpc" id="L486" title="1 of 2 branches missed.">		for (JsonNode destBucket: dests) {</span>
+<span class="nc" id="L487">			String destId = destBucket.get(&quot;key&quot;).asText();</span>
+<span class="nc bnc" id="L488" title="All 2 branches missed.">			if (!StringUtils.isEmpty(destId)) {</span>
+<span class="nc" id="L489">				JsonNode statii = getNode(&quot;hasProcessError.buckets&quot;, destBucket);</span>
+<span class="nc bnc" id="L490" title="All 2 branches missed.">				if (node.getNodeType() != JsonNodeType.ARRAY) {</span>
 <span class="nc bnc" id="L491" title="All 2 branches missed.">					if (errors++ == 0) {	// Report the first error of this type</span>
 <span class="nc" id="L492">						log.error(&quot;Expected array at hasProcessError.buckets&quot;);</span>
 					}
 					continue;
 				}
-<span class="fc" id="L496">				errors = parseStatus(map, errors, histogramTime, destId, statii);</span>
+<span class="nc" id="L496">				errors = parseStatus(map, errors, histogramTime, destId, statii);</span>
 			}
-<span class="fc" id="L498">		}</span>
+<span class="nc" id="L498">		}</span>
 <span class="fc" id="L499">		return errors;</span>
 	}
 
 	private int parseStatus( // NOSONAR Cognitive complexity OK
 		Map&lt;String, ParsedResponse&gt; map, int errors, long histogramTime, String destId, JsonNode statii
 	) {  
-<span class="fc bfc" id="L505" title="All 2 branches covered.">		for (JsonNode statusBucket: statii) {</span>
-<span class="fc" id="L506">			String hasErrorStr = statusBucket.get(&quot;key_as_string&quot;).asText();</span>
-<span class="pc bpc" id="L507" title="1 of 2 branches missed.">			if (StringUtils.isEmpty(hasErrorStr)) {</span>
+<span class="nc bnc" id="L505" title="All 2 branches missed.">		for (JsonNode statusBucket: statii) {</span>
+<span class="nc" id="L506">			String hasErrorStr = statusBucket.get(&quot;key_as_string&quot;).asText();</span>
+<span class="nc bnc" id="L507" title="All 2 branches missed.">			if (StringUtils.isEmpty(hasErrorStr)) {</span>
 				// Missing value
 <span class="nc bnc" id="L509" title="All 2 branches missed.">				if (errors++ == 0) {</span>
 <span class="nc" id="L510">					log.error(&quot;Missing boolean value at key_as_string&quot;);</span>
 				}
 				continue;
 			}
-<span class="fc" id="L514">			boolean hasError = statusBucket.get(&quot;key_as_string&quot;).asBoolean();</span>
-<span class="pc bpc" id="L515" title="1 of 2 branches missed.">			if (!hasErrorStr.equalsIgnoreCase(Boolean.toString(hasError))) {</span>
+<span class="nc" id="L514">			boolean hasError = statusBucket.get(&quot;key_as_string&quot;).asBoolean();</span>
+<span class="nc bnc" id="L515" title="All 2 branches missed.">			if (!hasErrorStr.equalsIgnoreCase(Boolean.toString(hasError))) {</span>
 				// Not really a boolean value.
 <span class="nc bnc" id="L517" title="All 2 branches missed.">				if (errors++ == 0) {</span>
 <span class="nc" id="L518">					log.error(&quot;Expected boolean at key_as_string, got {}&quot;, hasErrorStr);</span>
 				}
 				continue;
 			}
-<span class="fc" id="L522">			int count = statusBucket.get(&quot;doc_count&quot;).asInt();</span>
-<span class="pc bpc" id="L523" title="1 of 2 branches missed.">			if (count == 0) {</span>
+<span class="nc" id="L522">			int count = statusBucket.get(&quot;doc_count&quot;).asInt();</span>
+<span class="nc bnc" id="L523" title="All 2 branches missed.">			if (count == 0) {</span>
 				// Either there are no documents (no error, no foul),
 				// or the count field is missing.
 <span class="nc" id="L526">				continue;</span>
 			}
-<span class="fc" id="L528">			JsonNode n = getNode(&quot;latestTxTime.value&quot;, statusBucket);</span>
-<span class="fc" id="L529">			long latestTxTime = n.asLong();</span>
-<span class="pc bpc" id="L530" title="5 of 6 branches missed.">			if (latestTxTime == 0 &amp;&amp; errors++ == 0 &amp;&amp; log.isErrorEnabled()) {</span>
+<span class="nc" id="L528">			JsonNode n = getNode(&quot;latestTxTime.value&quot;, statusBucket);</span>
+<span class="nc" id="L529">			long latestTxTime = n.asLong();</span>
+<span class="nc bnc" id="L530" title="All 6 branches missed.">			if (latestTxTime == 0 &amp;&amp; errors++ == 0 &amp;&amp; log.isErrorEnabled()) {</span>
 <span class="nc" id="L531">				log.error(&quot;latestTxTime.value invalid: {}&quot;, n.asText());</span>
 			}
-<span class="fc" id="L533">			n = getNode(&quot;firstTxTime.value&quot;, statusBucket);</span>
-<span class="fc" id="L534">			long firstTxTime = n.asLong();</span>
-<span class="pc bpc" id="L535" title="5 of 6 branches missed.">			if (firstTxTime == 0 &amp;&amp; errors++ == 0 &amp;&amp; log.isErrorEnabled()) {</span>
+<span class="nc" id="L533">			n = getNode(&quot;firstTxTime.value&quot;, statusBucket);</span>
+<span class="nc" id="L534">			long firstTxTime = n.asLong();</span>
+<span class="nc bnc" id="L535" title="All 6 branches missed.">			if (firstTxTime == 0 &amp;&amp; errors++ == 0 &amp;&amp; log.isErrorEnabled()) {</span>
 <span class="nc" id="L536">				log.error(&quot;firstTxTime.value invalid: {}&quot;, n.asText());</span>
 			}
 			
-<span class="fc" id="L539">			ParsedResponse p = map.get(destId);</span>
+<span class="nc" id="L539">			ParsedResponse p = map.get(destId);</span>
 			// If there's no records matching this time frame, status, and destination, don't bother updating status.
-<span class="pc bpc" id="L541" title="1 of 2 branches missed.">			if (count != 0) {</span>
+<span class="nc bnc" id="L541" title="All 2 branches missed.">			if (count != 0) {</span>
 				// If there's no original record, create one.
-<span class="fc" id="L543">				boolean update = true;</span>
-<span class="fc bfc" id="L544" title="All 2 branches covered.">				if (p == null) {</span>
-<span class="fc" id="L545">					p = new ParsedResponse(histogramTime, destId, count, hasError, latestTxTime, firstTxTime);</span>
-<span class="fc" id="L546">					map.put(destId, p);</span>
+<span class="nc" id="L543">				boolean update = true;</span>
+<span class="nc bnc" id="L544" title="All 2 branches missed.">				if (p == null) {</span>
+<span class="nc" id="L545">					p = new ParsedResponse(histogramTime, destId, count, hasError, latestTxTime, firstTxTime);</span>
+<span class="nc" id="L546">					map.put(destId, p);</span>
 				} else {
 					// Otherwise update the existing one.
-<span class="fc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
+<span class="nc" id="L549">					update = p.updateResponse(histogramTime, count, hasError, latestTxTime, firstTxTime, maxFailuresBeforeCircuitBreaker);</span>
 				}
-<span class="fc bfc" id="L551" title="All 2 branches covered.">				if (update) {</span>
-<span class="fc" id="L552">					parseExtraValues(statusBucket, p);</span>
+<span class="nc bnc" id="L551" title="All 2 branches missed.">				if (update) {</span>
+<span class="nc" id="L552">					parseExtraValues(statusBucket, p);</span>
 				}
 			}
-<span class="fc" id="L555">		}</span>
-<span class="fc" id="L556">		return errors;</span>
+<span class="nc" id="L555">		}</span>
+<span class="nc" id="L556">		return errors;</span>
 	}
 
 	/**
@@ -562,35 +562,35 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 	 * @param p	The parsed response to update with the values.
 	 */
 	private void parseExtraValues(JsonNode statusBucket, ParsedResponse p) {
-<span class="fc" id="L565">		String value = getTopValue(&quot;url&quot;, statusBucket);</span>
-<span class="pc bpc" id="L566" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L567">			p.setUrl(value);</span>
+<span class="nc" id="L565">		String value = getTopValue(&quot;url&quot;, statusBucket);</span>
+<span class="nc bnc" id="L566" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L567">			p.setUrl(value);</span>
 		}
-<span class="fc" id="L569">		value = getTopValue(&quot;faultCode&quot;, statusBucket);</span>
-<span class="pc bpc" id="L570" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L571">			p.setFaultCode(value);</span>
+<span class="nc" id="L569">		value = getTopValue(&quot;faultCode&quot;, statusBucket);</span>
+<span class="nc bnc" id="L570" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L571">			p.setFaultCode(value);</span>
 		}
-<span class="fc" id="L573">		value = getTopValue(&quot;faultName&quot;, statusBucket);</span>
-<span class="pc bpc" id="L574" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L575">			p.setFaultName(value);</span>
+<span class="nc" id="L573">		value = getTopValue(&quot;faultName&quot;, statusBucket);</span>
+<span class="nc bnc" id="L574" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L575">			p.setFaultName(value);</span>
 		}
-<span class="fc" id="L577">		value = getTopValue(&quot;errorDetail&quot;, statusBucket);</span>
-<span class="fc bfc" id="L578" title="All 2 branches covered.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L579">			p.setErrorDetail(value);</span>
+<span class="nc" id="L577">		value = getTopValue(&quot;errorDetail&quot;, statusBucket);</span>
+<span class="nc bnc" id="L578" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L579">			p.setErrorDetail(value);</span>
 		}
-<span class="fc" id="L581">		value = getTopValue(&quot;errorSummary&quot;, statusBucket);</span>
-<span class="fc bfc" id="L582" title="All 2 branches covered.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L583">			p.setErrorSummary(value);</span>
+<span class="nc" id="L581">		value = getTopValue(&quot;errorSummary&quot;, statusBucket);</span>
+<span class="nc bnc" id="L582" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L583">			p.setErrorSummary(value);</span>
 		}
-<span class="fc" id="L585">		value = getTopValue(&quot;destVersion&quot;, statusBucket);</span>
-<span class="pc bpc" id="L586" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L587">			p.setDestVersion(value);</span>
+<span class="nc" id="L585">		value = getTopValue(&quot;destVersion&quot;, statusBucket);</span>
+<span class="nc bnc" id="L586" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L587">			p.setDestVersion(value);</span>
 		}
-<span class="fc" id="L589">		value = getTopValue(&quot;tags&quot;, statusBucket);</span>
-<span class="pc bpc" id="L590" title="1 of 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
-<span class="fc" id="L591">			p.setTag(value);</span>
+<span class="nc" id="L589">		value = getTopValue(&quot;tags&quot;, statusBucket);</span>
+<span class="nc bnc" id="L590" title="All 2 branches missed.">		if (!StringUtils.isEmpty(value)) {</span>
+<span class="nc" id="L591">			p.setTag(value);</span>
 		}
-<span class="fc" id="L593">	}</span>
+<span class="nc" id="L593">	}</span>
 
 	/**
 	 * Get the top value of a bucket
@@ -599,10 +599,10 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 	 * @return	The string value associated with the bucket.
 	 */
 	private String getTopValue(String key, JsonNode statusBucket) {
-<span class="fc" id="L602">		String find = key + &quot;-bucket.&quot; + key + &quot;-metric.top.1.metrics&quot;;</span>
+<span class="nc" id="L602">		String find = key + &quot;-bucket.&quot; + key + &quot;-metric.top.1.metrics&quot;;</span>
 		try {
-<span class="fc" id="L604">			JsonNode node = getNode(find, statusBucket);</span>
-<span class="fc" id="L605">			return node.properties().iterator().next().getValue().asText();</span>
+<span class="nc" id="L604">			JsonNode node = getNode(find, statusBucket);</span>
+<span class="nc" id="L605">			return node.properties().iterator().next().getValue().asText();</span>
 <span class="nc" id="L606">		} catch (NoSuchElementException | IllegalArgumentException e) {</span>
 <span class="nc" id="L607">			log.warn(&quot;Could not find {}&quot;, find);</span>
 <span class="nc" id="L608">			return null;</span>
@@ -659,7 +659,7 @@ public class ElasticStatusRepository extends ElasticRepository implements Endpoi
 
 	@Override
 	public EndpointStatus newEndpointStatus() {
-<span class="fc" id="L662">		return new EndpointStatus();</span>
+<span class="nc" id="L662">		return new EndpointStatus();</span>
 	}
 
 	@Override

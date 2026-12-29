@@ -28,8 +28,8 @@ public class ElasticRepository {
 <span class="fc bfc" id="L28" title="All 2 branches covered.">		for (String k: parts) {</span>
 <span class="fc bfc" id="L29" title="All 2 branches covered.">			if (!StringUtils.isNumeric(k)) {</span>
 <span class="fc" id="L30">				node = node.get(k);</span>
-<span class="fc bfc" id="L31" title="All 2 branches covered.">			} else if (node.isArray()) {</span>
-<span class="fc" id="L32">				node = node.get(Integer.parseInt(k) - 1);</span>
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">			} else if (node.isArray()) {</span>
+<span class="nc" id="L32">				node = node.get(Integer.parseInt(k) - 1);</span>
 			} else {
 <span class="fc" id="L34">				node = node.get(k);</span>
 			}
