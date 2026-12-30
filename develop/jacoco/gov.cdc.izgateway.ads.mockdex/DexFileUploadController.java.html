@@ -146,24 +146,24 @@ public class DexFileUploadController {
             @Override
             public void run()
             {
-<span class="fc" id="L149">                shutdown();</span>
-<span class="fc" id="L150">            }</span>
+<span class="nc" id="L149">                shutdown();</span>
+<span class="nc" id="L150">            }</span>
         });
 <span class="fc" id="L152">    }</span>
     
     private void shutdown() {
 <span class="pc bpc" id="L155" title="1 of 2 branches missed.">    	if (tusUploadDirectory != null) {</span>
-<span class="fc" id="L156">    		removeAllFiles(tusUploadDirectory);</span>
+<span class="nc" id="L156">    		removeAllFiles(tusUploadDirectory);</span>
     	}
-<span class="pc bpc" id="L158" title="1 of 2 branches missed.">    	if (appUploadDirectory != null) {</span>
-<span class="fc" id="L159">    		removeAllFiles(appUploadDirectory);</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    	if (appUploadDirectory != null) {</span>
+<span class="nc" id="L159">    		removeAllFiles(appUploadDirectory);</span>
     	}
-<span class="fc" id="L161">    }</span>
+<span class="nc" id="L161">    }</span>
     
     private void removeAllFiles(Path path) {
 <span class="fc" id="L164">    	File folder = path.toFile();</span>
 <span class="pc bpc" id="L165" title="1 of 2 branches missed.">    	if (folder.isDirectory()) {</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">    		for (File f: FileUtils.listFiles(folder, null, false)) {</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">    		for (File f: FileUtils.listFiles(folder, null, false)) {</span>
     			try {
 <span class="nc" id="L168">    				f.delete();  // NOSONAR: We don't care if delete failed</span>
 <span class="nc" id="L169">    			} catch (Exception ex) {</span>
@@ -171,7 +171,7 @@ public class DexFileUploadController {
 <span class="nc" id="L171">    			}</span>
 <span class="nc" id="L172">    		}</span>
     	}
-<span class="fc" id="L174">	}</span>
+<span class="nc" id="L174">	}</span>
 
 	/**
 	 * Handle OAuth requests for the controller.
